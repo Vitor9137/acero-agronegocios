@@ -365,8 +365,10 @@ html[data-capa="banner"] .hero { display: none; }
 html:not([data-capa="banner"]) .hero-banner { display: none; }
 
 /* versão B: banners da cliente em largura total */
-.hero-banner { padding-top: var(--nav-h); background: var(--white); }
-.banner { position: relative; aspect-ratio: 1920 / 860; overflow: hidden; background: var(--paper); }
+.hero-banner { padding-top: var(--nav-h); background: var(--paper); }
+/* nunca maior que o tamanho original da arte (1920px): ampliar deixaria o banner borrado */
+.banner { position: relative; max-width: 1920px; margin-inline: auto; aspect-ratio: 1920 / 860; overflow: hidden; background: var(--paper); }
+.hero-banner__bar { background: var(--white); }
 .banner__track { list-style: none; margin: 0; padding: 0; height: 100%; }
 .banner__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease-out), visibility 0s 0.9s; }
 .banner__slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease-out), visibility 0s; }
