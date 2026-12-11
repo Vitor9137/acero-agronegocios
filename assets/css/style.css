@@ -373,18 +373,30 @@ html:not([data-capa="banner"]) .hero-banner { display: none; }
 .banner__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease-out), visibility 0s 0.9s; }
 .banner__slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease-out), visibility 0s; }
 .banner__slide img { width: 100%; height: 100%; object-fit: cover; }
-.banner__dots { position: absolute; left: 0; right: 0; bottom: clamp(10px, 2vw, 22px); z-index: 2; display: flex; justify-content: center; align-items: center; gap: 8px; }
-.banner__arrow {
-  width: 36px; height: 36px; margin-inline: 6px;
-  display: grid; place-items: center;
-  background: var(--graphite); color: var(--white);
-  border: 0; border-radius: var(--radius);
-  font: 700 1rem var(--font); cursor: pointer;
-  transition: background 0.3s;
+/* controles numa faixa própria, abaixo da arte (nada por cima do banner) */
+.banner__controls {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0.9rem var(--pad-x);
+  background: var(--white);
+  border-bottom: 1px solid #dfe1e5;
 }
-.banner__arrow:hover { background: var(--green); }
-.banner__dot { width: 12px; height: 12px; padding: 0; background: var(--white); border: 2px solid var(--graphite); border-radius: var(--radius); cursor: pointer; }
-.banner__dot[aria-current="true"] { background: var(--green); border-color: var(--green); }
+.banner__dots { display: flex; align-items: center; gap: 6px; flex: 1; }
+.banner__dot { position: relative; width: 34px; height: 20px; padding: 0; background: none; border: 0; cursor: pointer; }
+.banner__dot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: #c3c7cd; transition: background 0.3s; }
+.banner__dot:hover::before { background: var(--graphite); }
+.banner__dot[aria-current="true"]::before { background: var(--green); height: 4px; margin-top: -2px; }
+.banner__count { margin: 0; white-space: nowrap; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.banner__count span { color: var(--graphite); }
+.banner__arrows { display: flex; gap: 0.4rem; }
+.banner__arrow {
+  width: 40px; height: 40px; padding: 0;
+  display: grid; place-items: center;
+  background: var(--white); color: var(--graphite);
+  border: 1px solid #c3c7cd; border-radius: var(--radius);
+  cursor: pointer; transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.banner__arrow:hover { background: var(--green); border-color: var(--green); color: var(--white); }
+.banner__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hero-banner__bar {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   gap: 1.4rem 3rem;
@@ -877,11 +889,13 @@ html[data-ig="cinza"] .ig-tile:hover { background: #f4f5f6; }
 @media (max-width: 640px) {
   .nav__cta { min-height: 46px; max-width: 168px; padding: 0.45rem 0.8rem; font-size: 0.66rem; line-height: 1.2; letter-spacing: 0.05em; }
   .hero__actions .btn { flex: 1 1 100%; }
-  .banner__arrow { display: none; }   /* no celular: arrastar com o dedo ou tocar nos pontos */
+  .banner__controls { gap: 1rem; padding-block: 0.7rem; }
+  .banner__dot { width: 22px; }
+  .banner__count { display: none; }
+  .banner__arrow { width: 36px; height: 36px; }
   .review { left: 8px; bottom: 8px; gap: 0.35rem; padding: 0.6rem 2rem 0.6rem 0.7rem; }
   .review__row span { min-width: 4.4rem; }
   .review__row button { padding: 0.3rem 0.45rem; }
-  .banner__dot { width: 9px; height: 9px; }
   .cards { grid-template-columns: 1fr; }
   .card__body { padding: 1.4rem 1.3rem 1.6rem; }
   .card__head { font-size: 1.38rem; }
