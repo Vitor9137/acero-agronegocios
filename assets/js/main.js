@@ -335,8 +335,16 @@
     const slides = $$(".banner__slide", banner);
     const dots = $$(".banner__dot", banner);
     let current = 0, timer = null;
+    // os banners pesam ~1,2 MB cada (sem compressão): carrega só o atual e o próximo
+    const load = (k) => {
+      const img = slides[(k + slides.length) % slides.length].querySelector("img[data-src]");
+      if (!img) return;
+      img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+      img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
+    };
     const go = (i) => {
       current = (i + slides.length) % slides.length;
+      load(current); load(current + 1);
       slides.forEach((s, k) => { s.classList.toggle("is-active", k === current); s.setAttribute("aria-hidden", k !== current); });
       dots.forEach((d, k) => d.setAttribute("aria-current", k === current));
     };
@@ -356,6 +364,8 @@
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) { stop(); go(current + (dx < 0 ? 1 : -1)); play(); }
     });
+    if (banner.offsetParent !== null) load(1);
+    else document.addEventListener("click", (e) => { if (e.target.closest("[data-set=capa]")) load(1); });
     play();
   }
 
