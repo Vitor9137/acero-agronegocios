@@ -19,12 +19,16 @@ Cabeçalho → Capa → Sobre a Acero (manifesto, Somos a Acero, Acero em númer
 - **Removidos**, conforme o briefing: cases, "Últimos vídeos" e a lista de artigos. A área de conteúdos virou o bloco do Instagram.
 
 ## Visual
-- **Base branca**: grafite `#49494D` no texto, verde-lima `#84BD00` nas chamadas e laranja `#E95C20` em detalhes. Algumas faixas em grafite dão ritmo à página.
-- **Botões verdes**: texto em grafite escuro `#1F1F22`, com contraste de cerca de 9:1. Texto verde pequeno sobre o branco usa um verde escurecido (`--green-ink`) para manter a leitura.
+- **Cores (1ª rodada de alterações da cliente)**:
+  - Verde: só o Verde Acero `#84BD00`.
+  - Nada de preto: títulos e textos usam o grafite `#49494D`.
+  - Fundos claros: branco ou o cinza-claro da marca `#E7E9EC`.
+  - Laranja `#E95C20` só em detalhes.
+- **Sobre o verde, texto branco**: botões verdes têm texto branco. Nas faixas verdes (capa A, tarja e Unidades), o botão principal fica em grafite.
 - **Regras da cliente**:
   - Nenhuma superfície translúcida ou com blur: todos os fundos usam cor sólida.
   - Botões, filtros, cards e campos têm canto de 2px (`--radius`).
-- **"Estratégia" com letras vazadas**: a palavra fica na faixa grafite logo no início do Sobre ("O campo exige mais do que produtos. Exige estratégia."). Ela é só vazada, sem animação (classe `.hollow`).
+- **"Estratégia" com letras vazadas**: a tarja verde fica logo no início do Sobre ("O campo exige mais do que produtos. Exige estratégia."). O texto é branco e só "estratégia" vem em grafite, vazada e sem animação (classe `.hollow`).
 - **Fonte**: Gilroy, que é paga. Por enquanto o site usa a Outfit, de desenho parecido. Veja a nota no topo de `style.css`.
 
 ## Fotos e marcadores de imagem futura
@@ -49,6 +53,22 @@ Os 6 blocos do Instagram também são provisórios (ícone + legenda) e levam ao
 - **Onde estão os dados**: os cards, os botões do seletor e as miniaturas foram gerados a partir dos dados da página oficial de Unidades. Ficam entre `<!--UNITS:START-->` e `<!--UNITS:END-->` em `index.html`.
 - **Como editar**: para mudar um endereço ou telefone, edite direto nesse trecho.
 - **"Falar com a unidade"**: abre o WhatsApp do primeiro celular da loja, com uma mensagem que já cita a cidade. O outro número aparece como telefone.
+
+## Versões em teste (1ª rodada)
+A cliente pediu para comparar duas versões da capa e duas do Instagram. As duas versões estão no HTML. O painel "Versões em teste", no canto inferior esquerdo, troca entre elas. Também dá para abrir direto pelo link:
+- Capa A, fundo verde: `?capa=verde`
+- Capa B, banners em carrossel: `?capa=banner`
+- Instagram em grafite: `?instagram=grafite`
+- Instagram em cinza: `?instagram=cinza`
+
+**Capa B**:
+- Os 8 banners ficam em `assets/img/banners/`, em .webp com 1920 e 960 px.
+- No celular a arte 1920x860 fica pequena. O ideal é a cliente mandar uma versão vertical de cada banner.
+
+**Depois da aprovação**:
+- Apague a versão descartada e o painel `#review`.
+- Apague o script de versões no `<head>`.
+- Em `style.css`, apague as regras `html[data-capa]` / `html[data-ig]`.
 
 ## Pendências (validar com a Acero antes de publicar)
 1. **Acero em números**: 2002, 9 lojas, +300 municípios e ~100 veículos vêm do site atual. O selo "Números a confirmar" (`.pending`) deve sair depois da confirmação.

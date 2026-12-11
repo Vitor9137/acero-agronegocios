@@ -329,6 +329,54 @@
     });
   }
 
+  /* ---------- capa versão B: carrossel de banners ---------- */
+  const banner = $("#banner");
+  if (banner) {
+    const slides = $$(".banner__slide", banner);
+    const dots = $$(".banner__dot", banner);
+    let current = 0, timer = null;
+    const go = (i) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle("is-active", k === current); s.setAttribute("aria-hidden", k !== current); });
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === current));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const play = () => { if (!reduceMotion && !timer) timer = setInterval(() => go(current + 1), 6000); };
+    $(".banner__arrow--prev", banner).addEventListener("click", () => { stop(); go(current - 1); play(); });
+    $(".banner__arrow--next", banner).addEventListener("click", () => { stop(); go(current + 1); play(); });
+    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); go(k); play(); }));
+    banner.addEventListener("mouseenter", stop);
+    banner.addEventListener("mouseleave", play);
+    banner.addEventListener("focusin", stop);
+    // arrastar com o dedo no celular
+    let x0 = null;
+    banner.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    banner.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { stop(); go(current + (dx < 0 ? 1 : -1)); play(); }
+    });
+    play();
+  }
+
+  /* ---------- painel "Versões em teste" (temporário) ---------- */
+  const review = $("#review");
+  if (review) {
+    const root = document.documentElement;
+    const sync = () => $$("[data-set]", review).forEach((b) => b.setAttribute("aria-pressed", root.dataset[b.dataset.set] === b.dataset.val));
+    $$("[data-set]", review).forEach((b) => b.addEventListener("click", () => {
+      root.dataset[b.dataset.set] = b.dataset.val;
+      try { sessionStorage.setItem("acero-versoes", JSON.stringify({ capa: root.dataset.capa, ig: root.dataset.ig })); } catch (_) {}
+      const q = new URLSearchParams(location.search);
+      q.set("capa", root.dataset.capa); q.set("instagram", root.dataset.ig);
+      history.replaceState(null, "", "?" + q.toString() + location.hash);
+      sync();
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }));
+    $(".review__close", review).addEventListener("click", () => { review.hidden = true; });
+    sync();
+  }
+
   /* ---------- start ---------- */
 
   setupScroll();
