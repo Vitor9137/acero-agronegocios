@@ -335,7 +335,6 @@
     const slides = $$(".banner__slide", banner);
     const box = banner.closest(".hero-banner");
     const dots = $$(".banner__dot", box);
-    const counter = $("#banner-n");
     let current = 0, timer = null;
     // os banners pesam ~1,2 MB cada (sem compressão): carrega só o atual e o próximo
     const load = (k) => {
@@ -349,12 +348,9 @@
       load(current); load(current + 1);
       slides.forEach((s, k) => { s.classList.toggle("is-active", k === current); s.setAttribute("aria-hidden", k !== current); });
       dots.forEach((d, k) => d.setAttribute("aria-current", k === current));
-      if (counter) counter.textContent = String(current + 1).padStart(2, "0");
     };
     const stop = () => { clearInterval(timer); timer = null; };
     const play = () => { if (!reduceMotion && !timer) timer = setInterval(() => go(current + 1), 6000); };
-    $(".banner__arrow--prev", box).addEventListener("click", () => { stop(); go(current - 1); play(); });
-    $(".banner__arrow--next", box).addEventListener("click", () => { stop(); go(current + 1); play(); });
     dots.forEach((d, k) => d.addEventListener("click", () => { stop(); go(k); play(); }));
     banner.addEventListener("mouseenter", stop);
     banner.addEventListener("mouseleave", play);
