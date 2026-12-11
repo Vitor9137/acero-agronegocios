@@ -363,28 +363,10 @@
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) { stop(); go(current + (dx < 0 ? 1 : -1)); play(); }
     });
-    if (banner.offsetParent !== null) load(1);
-    else document.addEventListener("click", (e) => { if (e.target.closest("[data-set=capa]")) load(1); });
+    load(1);
     play();
   }
 
-  /* ---------- painel "Versões em teste" (temporário) ---------- */
-  const review = $("#review");
-  if (review) {
-    const root = document.documentElement;
-    const sync = () => $$("[data-set]", review).forEach((b) => b.setAttribute("aria-pressed", root.dataset[b.dataset.set] === b.dataset.val));
-    $$("[data-set]", review).forEach((b) => b.addEventListener("click", () => {
-      root.dataset[b.dataset.set] = b.dataset.val;
-      try { sessionStorage.setItem("acero-versoes", JSON.stringify({ capa: root.dataset.capa, ig: root.dataset.ig })); } catch (_) {}
-      const q = new URLSearchParams(location.search);
-      q.set("capa", root.dataset.capa); q.set("instagram", root.dataset.ig);
-      history.replaceState(null, "", "?" + q.toString() + location.hash);
-      sync();
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    }));
-    $(".review__close", review).addEventListener("click", () => { review.hidden = true; });
-    sync();
-  }
 
   /* ---------- start ---------- */
 

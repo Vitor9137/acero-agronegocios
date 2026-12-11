@@ -53,8 +53,7 @@
   --accent: var(--green);
 }
 .theme-light { background: var(--bg); color: var(--text); }
-.theme-paper,
-html[data-ig="cinza"] #instagram {
+.theme-paper {
   --bg: var(--paper);
   --fg: var(--ink);
   --text: var(--graphite);
@@ -281,7 +280,6 @@ strong { font-weight: 700; color: var(--fg); }
 .btn--sm { min-height: 42px; padding: 0.65rem 1.05rem; font-size: 0.72rem; }
 .btn--big { min-height: 60px; font-size: clamp(0.85rem, 1.4vw, 1rem); padding: 1.15rem 2rem; }
 .theme-graphite .btn:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
-html[data-ig="cinza"] #instagram .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
 /* sobre o verde: botão principal em grafite, secundário em contorno branco */
 .theme-green .btn { background: var(--graphite); border-color: var(--graphite); color: var(--white); }
 .theme-green .btn:hover { background: var(--white); border-color: var(--white); color: var(--graphite); }
@@ -357,14 +355,8 @@ html[data-ig="cinza"] #instagram .btn:hover { background: var(--ink); border-col
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .theme-green .mark { background-image: linear-gradient(var(--graphite), var(--graphite)); }
 
-/* ───────── CAPA: VERSÕES EM TESTE ─────────
-   A (verde) e B (banner) ficam no HTML; o atributo data-capa do <html>
-   escolhe qual aparece (?capa=verde ou ?capa=banner). Depois da aprovação,
-   apague a versão descartada e estas duas regras. */
-html[data-capa="banner"] .hero { display: none; }
-html:not([data-capa="banner"]) .hero-banner { display: none; }
 
-/* versão B: banners da cliente em largura total */
+/* capa: banners da cliente em largura total */
 .hero-banner { padding-top: var(--nav-h); background: var(--paper); }
 /* nunca maior que o tamanho original da arte (1920px): ampliar deixaria o banner borrado */
 .banner { position: relative; max-width: 1920px; margin-inline: auto; aspect-ratio: 1920 / 860; overflow: hidden; background: var(--paper); }
@@ -402,22 +394,6 @@ html:not([data-capa="banner"]) .hero-banner { display: none; }
 }
 .hero-banner__title { margin: 0; max-width: 34ch; font-size: clamp(1.35rem, 2.2vw, 2.1rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; color: var(--graphite); text-wrap: balance; }
 
-/* painel "Versões em teste" (temporário, só para a aprovação) */
-.review {
-  position: fixed; left: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 95;
-  display: grid; gap: 0.5rem;
-  padding: 0.85rem 2.4rem 0.9rem 0.95rem;
-  background: var(--graphite); color: var(--white);
-  border-top: 4px solid var(--orange); border-radius: var(--radius);
-  font-size: 0.72rem;
-}
-.review__title { margin: 0; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-.review__row { display: flex; align-items: center; gap: 0.35rem; }
-.review__row span { min-width: 5.6rem; color: #d9dadd; }
-.review button { font: 700 0.7rem var(--font); cursor: pointer; border-radius: var(--radius); }
-.review__row button { padding: 0.4rem 0.6rem; background: transparent; color: var(--white); border: 1px solid #8a8a90; }
-.review__row button[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
-.review__close { position: absolute; top: 0.4rem; right: 0.4rem; width: 26px; height: 26px; padding: 0; background: transparent; color: var(--white); border: 0; font-size: 1.1rem !important; }
 
 /* ───────── MANIFESTO ("estratégia" vazada) ───────── */
 .manifesto { padding: clamp(4.5rem, 12vh, 8rem) var(--pad-x); }
@@ -652,7 +628,7 @@ html:not([data-capa="banner"]) .hero-banner { display: none; }
 .ig-tile { display: block; position: relative; overflow: hidden; background: var(--card); border-radius: var(--radius); }
 .ig-tile { transition: background 0.3s; }
 .ig-tile:hover { background: #5d5d63; }
-html[data-ig="cinza"] .ig-tile:hover { background: #f4f5f6; }
+#instagram .ig-tile:hover { background: #f4f5f6; }
 .ig-tile__icon { display: block; width: 100%; height: clamp(150px, 15vw, 210px); padding: clamp(2.6rem, 4vw, 3.8rem) 0; fill: none; stroke: var(--green); stroke-width: 1.4; transition: transform 0.6s var(--ease-out); }
 .ig-tile__icon .fill { fill: var(--green); stroke: none; }
 .ig-tile:hover .ig-tile__icon { transform: scale(1.08); }
@@ -671,7 +647,7 @@ html[data-ig="cinza"] .ig-tile:hover { background: #f4f5f6; }
 .work { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .work__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2.2rem 0 2.6rem; }
 
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; padding: clamp(1.6rem, 3vw, 2.6rem); background: var(--white); border-radius: var(--radius); border-top: 4px solid var(--green); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; padding: clamp(1.6rem, 3vw, 2.6rem); background: var(--paper); border-radius: var(--radius); border-top: 4px solid var(--green); }
 .field { display: flex; flex-direction: column; gap: 0.5rem; }
 .field--full { grid-column: 1 / -1; }
 .field label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); }
@@ -691,7 +667,7 @@ html[data-ig="cinza"] .ig-tile:hover { background: #f4f5f6; }
 .field input:focus,
 .field textarea:focus { outline: none; border-color: var(--green-ink); box-shadow: inset 0 0 0 1px var(--green-ink); }
 .field input[aria-invalid="true"] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
-.field input[type="file"] { padding: 0.6rem; font-size: 0.9rem; background: var(--paper); }
+.field input[type="file"] { padding: 0.6rem; font-size: 0.9rem; background: var(--white); }
 .field input[type="file"]::file-selector-button { margin-right: 1rem; padding: 0.6rem 0.9rem; background: var(--ink); color: var(--white); border: 0; border-radius: var(--radius); font: 700 0.72rem var(--font); text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; }
 .field__hint { font-size: 0.82rem; color: var(--muted); }
 .check { grid-column: 1 / -1; display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.5; }
@@ -702,7 +678,7 @@ html[data-ig="cinza"] .ig-tile:hover { background: #f4f5f6; }
 .form__status.is-error { background: #fdece4; border-left-color: var(--orange); }
 
 /* ───────── PARCEIROS: faixa branca com logos em carrossel contínuo ───────── */
-.partners-band { background: var(--white); color: var(--graphite); padding-bottom: clamp(4rem, 10vh, 6.5rem); overflow: hidden; }
+.partners-band { background: var(--white); border-top: 1px solid #dfe1e5; color: var(--graphite); padding-bottom: clamp(4rem, 10vh, 6.5rem); overflow: hidden; }
 .partners-band__head {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -886,9 +862,6 @@ html[data-ig="cinza"] .ig-tile:hover { background: #f4f5f6; }
 @media (max-width: 640px) {
   .nav__cta { min-height: 46px; max-width: 168px; padding: 0.45rem 0.8rem; font-size: 0.66rem; line-height: 1.2; letter-spacing: 0.05em; }
   .hero__actions .btn { flex: 1 1 100%; }
-  .review { left: 8px; bottom: 8px; gap: 0.35rem; padding: 0.6rem 2rem 0.6rem 0.7rem; }
-  .review__row span { min-width: 4.4rem; }
-  .review__row button { padding: 0.3rem 0.45rem; }
   .cards { grid-template-columns: 1fr; }
   .card__body { padding: 1.4rem 1.3rem 1.6rem; }
   .card__head { font-size: 1.38rem; }

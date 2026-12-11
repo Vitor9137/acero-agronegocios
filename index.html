@@ -14,17 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    document.documentElement.classList.add("js");
-    /* VERSÕES EM TESTE (1ª rodada): ?capa=verde|banner e ?instagram=grafite|cinza */
-    (function (d) {
-      var q = new URLSearchParams(location.search), s = {};
-      try { s = JSON.parse(sessionStorage.getItem("acero-versoes") || "{}"); } catch (_) {}
-      d.dataset.capa = q.get("capa") || s.capa || "verde";
-      d.dataset.ig = q.get("instagram") || s.ig || "grafite";
-    })(document.documentElement);
-  </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=8" />
 </head>
 <body class="is-intro">
 
@@ -57,22 +48,7 @@
   <main>
     <!-- ═════════ CAPA ═════════ -->
     <div id="inicio" class="hero-wrap">
-    <!-- CAPA VERSÃO A: fundo Verde Acero, textos brancos -->
-    <section class="hero theme-green" aria-label="Capa">
-      <div class="hero__content">
-        <p class="hero__kicker reveal-up"><span class="dot"></span>Agronegócios em Minas Gerais · desde 2002</p>
-        <h1 class="hero__title reveal-up">Soluções para o produtor rural, da escolha dos insumos ao <span class="mark">manejo da lavoura</span></h1>
-        <p class="hero__lead reveal-up">Conte com insumos agrícolas e orientação técnica para tomar decisões em cada etapa da produção. Encontre a Acero mais próxima e converse com nossa equipe.</p>
-        <div class="hero__actions reveal-up">
-          <a href="#unidades" class="btn">Fale com um consultor <span aria-hidden="true">→</span></a>
-          <a href="#solucoes" class="btn btn--ghost">Conheça nossas soluções</a>
-        </div>
-      </div>
-      <!-- IMAGEM FUTURA: capa (horizontal no desktop + recorte vertical no celular) -->
-      <div class="hero__media reveal-up"><div class="img-slot img-slot--4x3" data-imagem="capa-desktop.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Capa: consultor e produtor na lavoura</span><small>capa-desktop.jpg · 4:3</small></div></div>
-    </section>
-
-    <!-- CAPA VERSÃO B: banners da cliente em largura total (1920x860), em carrossel -->
+    <!-- CAPA: banners em largura total (1920x860), em carrossel -->
     <section class="hero-banner" aria-label="Capa">
       <div class="banner" id="banner" aria-roledescription="carrossel" aria-label="Destaques">
         <ul class="banner__track">
@@ -558,7 +534,7 @@
          Até 6 publicações recentes de @aceroagronegocios, abrindo o post original.
          Enquanto a integração não é liberada, os blocos são provisórios e
          levam ao perfil. Se o feed estiver indisponível, o botão continua visível. -->
-    <section class="section theme-graphite" id="instagram" aria-labelledby="instagram-titulo">
+    <section class="section theme-paper" id="instagram" aria-labelledby="instagram-titulo">
       <div class="section__head section__head--split">
         <div>
           <p class="label reveal-up">Instagram</p>
@@ -581,7 +557,7 @@
 
     <!-- ═════════ TRABALHE CONOSCO ═════════
          Pendente com o RH: destino das candidaturas (e-mail ou sistema) e teste de recebimento. -->
-    <section class="section work theme-paper" id="trabalhe" aria-labelledby="trabalhe-titulo">
+    <section class="section work theme-light" id="trabalhe" aria-labelledby="trabalhe-titulo">
       <div class="work__side">
         <p class="label reveal-up">Trabalhe Conosco</p>
         <h2 class="section__title reveal-up" id="trabalhe-titulo">Faça parte da equipe Acero</h2>
@@ -727,14 +703,6 @@
   </footer>
 
   <!-- atalho flutuante: leva ao seletor de unidades (cada loja tem o próprio WhatsApp) -->
-  <!-- COMPARAR VERSÕES (temporário: remover depois da aprovação da cliente) -->
-  <aside class="review" id="review" aria-label="Comparar versões">
-    <p class="review__title">Versões em teste</p>
-    <div class="review__row"><span>Capa</span><button type="button" data-set="capa" data-val="verde">Verde</button><button type="button" data-set="capa" data-val="banner">Banner</button></div>
-    <div class="review__row"><span>Instagram</span><button type="button" data-set="ig" data-val="grafite">Grafite</button><button type="button" data-set="ig" data-val="cinza">Cinza</button></div>
-    <button type="button" class="review__close" aria-label="Fechar painel">×</button>
-  </aside>
-
   <a class="wa-float" href="#unidades" aria-label="Fale com um consultor: escolha a sua unidade">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.69C5.78.69.68 5.79.68 12.06c0 2 .52 3.96 1.52 5.69L.58 23.67l6.06-1.59a11.35 11.35 0 0 0 5.41 1.38h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
   </a>
@@ -751,6 +719,6 @@
 
   <script defer src="assets/js/vendor/gsap.min.js"></script>
   <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/main.js?v=6"></script>
+  <script defer src="assets/js/main.js?v=7"></script>
 </body>
 </html>

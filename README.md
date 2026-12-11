@@ -54,21 +54,10 @@ Os 6 blocos do Instagram também são provisórios (ícone + legenda) e levam ao
 - **Como editar**: para mudar um endereço ou telefone, edite direto nesse trecho.
 - **"Falar com a unidade"**: abre o WhatsApp do primeiro celular da loja, com uma mensagem que já cita a cidade. O outro número aparece como telefone.
 
-## Versões em teste (1ª rodada)
-A cliente pediu para comparar duas versões da capa e duas do Instagram. As duas versões estão no HTML. O painel "Versões em teste", no canto inferior esquerdo, troca entre elas. Também dá para abrir direto pelo link:
-- Capa A, fundo verde: `?capa=verde`
-- Capa B, banners em carrossel: `?capa=banner`
-- Instagram em grafite: `?instagram=grafite`
-- Instagram em cinza: `?instagram=cinza`
-
-**Capa B**:
-- Os 8 banners ficam em `assets/img/banners/`, em .webp com 1920 e 960 px.
-- No celular a arte 1920x860 fica pequena. O ideal é a cliente mandar uma versão vertical de cada banner.
-
-**Depois da aprovação**:
-- Apague a versão descartada e o painel `#review`.
-- Apague o script de versões no `<head>`.
-- Em `style.css`, apague as regras `html[data-capa]` / `html[data-ig]`.
+## Decisões da 1ª rodada
+- **Capa**: ficou a versão com banners em largura total (carrossel com bolinhas). A versão de fundo verde foi descartada.
+- **Instagram**: fundo cinza-claro.
+- **Banners**: ficam em `assets/img/banners/`, sem compressão (1920 px) e com versão de 1280 px para celular. O carrossel só carrega o banner atual e o seguinte. Para ganhar nitidez, a cliente precisa mandar as artes em 3840x1720 e uma versão vertical para celular.
 
 ## Pendências (validar com a Acero antes de publicar)
 1. **Acero em números**: 2002, 9 lojas, +300 municípios e ~100 veículos vêm do site atual. O selo "Números a confirmar" (`.pending`) deve sair depois da confirmação.
