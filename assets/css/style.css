@@ -110,6 +110,7 @@ body.is-intro, body.is-locked { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 strong { font-weight: 700; color: var(--fg); }
+button, input, textarea, select { color: var(--graphite); }   /* o padrão do navegador é preto */
 ::selection { background: var(--green); color: var(--white); }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 [hidden] { display: none !important; }
