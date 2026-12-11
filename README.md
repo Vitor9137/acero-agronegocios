@@ -88,3 +88,6 @@ A cliente pediu para comparar duas versões da capa e duas do Instagram. As duas
 8. **Parceiros**: conferir a lista e a ordem de exibição. O briefing previa uma grade estática, mas ficou o carrossel, por decisão nossa.
 9. **Políticas** de privacidade e de cookies: os links ainda apontam para o site atual. Preservar esses endereços na migração.
 10. **Marca**: confirmar com o manual vigente a paleta final, a tipografia (licença da Gilroy) e o favicon.
+
+## Versão anterior
+A pasta `versao-anterior/` guarda o site como estava antes da 1ª rodada de alterações (commit `392ae43`), para comparação. Ela tem `noindex` para não aparecer no Google. O site principal, na raiz, é o que recebe as alterações da cliente.
