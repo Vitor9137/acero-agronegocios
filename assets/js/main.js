@@ -8,6 +8,7 @@
    5. Sobre ("Conheça nossa história") e linha do tempo
    6. Seletor de unidades
    7. Trabalhe Conosco (validação do PDF e mensagens)
+   8. Eventos, projetos e pessoas (galeria com filtros e foto ampliada)
    ============================================================ */
 
 (() => {
@@ -326,6 +327,123 @@
       say(MSG_SUCESSO, false);
       formTrabalhe.reset();
       file.removeAttribute("aria-invalid");
+    });
+  }
+
+  /* ---------- manifesto: linhas de lavoura se desenham ao entrar na tela ---------- */
+  const mfPaths = $$(".manifesto__field path");
+  if (mfPaths.length && hasGsap && window.ScrollTrigger && !reduceMotion) {
+    mfPaths.forEach((p) => { const len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
+    gsap.to(mfPaths, {
+      strokeDashoffset: 0, duration: 2, ease: "power3.inOut", stagger: 0.05,
+      scrollTrigger: { trigger: ".manifesto", start: "top 75%" },
+    });
+    gsap.fromTo(".manifesto__field", { yPercent: -6 }, {
+      yPercent: 6, ease: "none",
+      scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: true },
+    });
+  }
+
+  /* ---------- 8. EVENTOS, PROJETOS E PESSOAS (galeria + foto ampliada) ---------- */
+  const gallery = $("#gallery");
+  if (gallery) {
+    const items = $$(".gallery__item", gallery);
+    const filterBtns = $$(".gallery-filters .filter");
+
+    // fotos entram aos poucos conforme o scroll (como no site do Ed Faria)
+    if (hasGsap && window.ScrollTrigger && !reduceMotion) {
+      gsap.set(items, { opacity: 0 });
+      ScrollTrigger.batch(items, {
+        start: "top 94%",
+        onEnter: (batch) => gsap.fromTo(batch, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.06 }),
+      });
+    }
+
+    const applyFilter = (f) => {
+      items.forEach((it) => it.classList.toggle("is-hidden", f !== "todos" && it.dataset.cat !== f));
+      if (hasGsap) gsap.set(items, { opacity: 1, y: 0 });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    };
+    filterBtns.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn));
+        const f = btn.dataset.filter;
+        if (!hasGsap || reduceMotion) return applyFilter(f);
+        gsap.to(gallery, {
+          opacity: 0, y: 20, duration: 0.25, ease: "power2.in",
+          onComplete: () => {
+            applyFilter(f);
+            gsap.to(gallery, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
+          },
+        });
+      })
+    );
+
+    // foto ampliada
+    const lb = $("#lightbox");
+    const lbImg = $("#lb-img");
+    const lbCap = $("#lb-cap");
+    let current = 0;
+    let opener = null;
+    const visible = () => items.filter((it) => !it.classList.contains("is-hidden"));
+
+    function showPhoto(idx) {
+      const list = visible();
+      current = (idx + list.length) % list.length;
+      const it = list[current];
+      const img = $("img", it);
+      lbImg.src = img.dataset.full || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = `${it.dataset.label} · ${current + 1}/${list.length}`;
+      if (hasGsap && !reduceMotion) gsap.fromTo(lbImg, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" });
+      // já deixa a próxima carregando
+      const next = $("img", list[(current + 1) % list.length]);
+      if (next) new Image().src = next.dataset.full || next.src;
+    }
+    function openLb(item) {
+      opener = $(".gallery__open", item);
+      lb.hidden = false;
+      document.body.classList.add("is-locked");
+      if (hasGsap && !reduceMotion) gsap.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+      showPhoto(visible().indexOf(item));
+      $("#lb-close").focus();
+    }
+    function closeLb() {
+      const done = () => { lb.hidden = true; lbImg.removeAttribute("src"); };
+      if (hasGsap && !reduceMotion) gsap.to(lb, { opacity: 0, duration: 0.25, onComplete: done });
+      else done();
+      document.body.classList.remove("is-locked");
+      if (opener) opener.focus();
+    }
+    gallery.addEventListener("click", (e) => {
+      const item = e.target.closest(".gallery__item");
+      if (item) openLb(item);
+    });
+    $("#lb-close").addEventListener("click", closeLb);
+    $("#lb-prev").addEventListener("click", () => showPhoto(current - 1));
+    $("#lb-next").addEventListener("click", () => showPhoto(current + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", (e) => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") closeLb();
+      if (e.key === "ArrowLeft") showPhoto(current - 1);
+      if (e.key === "ArrowRight") showPhoto(current + 1);
+      // mantém o foco dentro da foto ampliada
+      if (e.key === "Tab") {
+        const f = $$("button", lb);
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    // arrastar para o lado no celular
+    let touchX = null;
+    lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showPhoto(current + (dx < 0 ? 1 : -1));
+      touchX = null;
     });
   }
 

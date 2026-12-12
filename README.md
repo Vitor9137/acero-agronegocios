@@ -8,7 +8,7 @@ Para ver, abra `index.html` no navegador. Para pular a animação de abertura, u
 ## Estrutura
 Tudo fica em `index.html`, nesta ordem:
 
-Cabeçalho → Capa → Sobre a Acero (manifesto, Somos a Acero, Acero em números, Nossa história, Palavra da diretoria, Diretrizes) → Soluções → Unidades → Instagram → Trabalhe Conosco → Parceiros → Rodapé.
+Cabeçalho → Capa (foto + chamada) → Banners dos parceiros → Sobre a Acero (manifesto, Somos a Acero, Acero em números, Nossa história, Palavra da diretoria, Diretrizes) → Soluções → Unidades → Eventos, projetos e pessoas (fotos) → Instagram → Trabalhe Conosco → Parceiros → Rodapé.
 
 - **Menu**: âncoras para Sobre a Acero, Soluções, Unidades, Instagram e Trabalhe Conosco.
   - O item da seção visível fica marcado.
@@ -28,26 +28,27 @@ Cabeçalho → Capa → Sobre a Acero (manifesto, Somos a Acero, Acero em númer
 - **Regras da cliente**:
   - Nenhuma superfície translúcida ou com blur: todos os fundos usam cor sólida.
   - Botões, filtros, cards e campos têm canto de 2px (`--radius`).
-- **"Estratégia" com letras vazadas**: a tarja verde fica logo no início do Sobre ("O campo exige mais do que produtos. Exige estratégia."). O texto é branco e só "estratégia" vem em grafite, vazada e sem animação (classe `.hollow`).
+- **"Estratégia" com letras vazadas**: a tarja verde fica logo no início do Sobre ("O campo exige mais do que produtos. Exige estratégia."). O texto é branco e só "estratégia" vem em grafite, vazada e sem animação (classe `.hollow`). Na 2ª rodada a faixa ganhou linhas de lavoura convergindo para o horizonte, no lado direito (`.manifesto__field`). Elas usam um verde um pouco mais escuro (sólido) e uma linha branca de destaque, e se desenham quando a faixa entra na tela. As linhas do texto também ganharam mais espaço, para o acento de "estratégia" não encostar em "produtos".
 - **Fonte**: Gilroy, que é paga. Por enquanto o site usa a Outfit, de desenho parecido. Veja a nota no topo de `style.css`.
 
-## Fotos e marcadores de imagem futura
-Por enquanto o site não tem nenhuma foto, por decisão da cliente. As únicas imagens são os logos da Acero e dos parceiros.
+## Fotos
+Na 2ª rodada, a cliente enviou as fotos e elas entraram no lugar dos marcadores. Todas foram convertidas para WebP no tamanho em que aparecem.
 
-Os pontos onde as imagens vão entrar estão marcados com `<div class="img-slot">`. Cada marcador é um bloco sólido com borda tracejada e ícone de câmera. Ele mostra o que vai na imagem, o nome sugerido do arquivo e a proporção. No HTML, cada um tem o comentário `IMAGEM FUTURA`.
+| Onde | Arquivos |
+|---|---|
+| Capa | `assets/img/capa/` (foto da equipe, ampliada com IA) |
+| Palavra da diretoria | `assets/img/diretoria/`: foto da diretoria abrindo a seção, numa faixa de ponta a ponta (sem legenda, nomes ou cargos) e retrato do Edson (4:5) |
+| Soluções (8 cards) | `assets/img/solucoes/`: ilustrações brancas sobre verde, enviadas pela cliente (3:2) |
+| Unidades (9 cards) | `assets/img/unidades/`: fachadas (versões "EDITADA 3X2" enviadas) |
+| Eventos, projetos e pessoas | `assets/img/fotos/<tema>/` |
+| Sobre a Acero | `assets/img/sobre/sobre-equipe.webp`: dia de campo com a tenda da Acero (a mesma foto está na galeria; provisória até chegar uma exclusiva) |
+| Instagram (6 blocos) | `assets/img/instagram/`: fotos recortadas em quadrado. Os links ainda levam ao perfil. |
+
+Ainda falta foto para um ponto, que segue com o marcador `<div class="img-slot">` (comentário `IMAGEM FUTURA`):
 
 | Onde | Arquivo sugerido | Proporção |
 |---|---|---|
-| Capa | capa-desktop.jpg (+ capa-mobile.jpg no celular) | 4:3 |
-| Sobre a Acero | sobre-equipe.jpg | 4:3 |
-| Palavra da diretoria | edson-rabelo.jpg | 4:5 |
-| Soluções (8 cards) | solucao-sementes.jpg, solucao-defensivos.jpg etc. | 3:2 |
-| Unidades (9 cards) | fachada-bambui.jpg, fachada-carmopolis.jpg etc. | 3:2 |
 | Trabalhe Conosco | trabalhe-equipe.jpg | 4:3 |
-
-Para colocar a foto, troque o `<div class="img-slot ...">…</div>` por um `<img>` com `alt` descritivo. Use `width: 100%`, a mesma proporção (`aspect-ratio`) e `object-fit: cover`.
-
-Os 6 blocos do Instagram também são provisórios (ícone + legenda) e levam ao perfil.
 
 ## Unidades
 - **Onde estão os dados**: os cards, os botões do seletor e as miniaturas foram gerados a partir dos dados da página oficial de Unidades. Ficam entre `<!--UNITS:START-->` e `<!--UNITS:END-->` em `index.html`.
@@ -55,7 +56,9 @@ Os 6 blocos do Instagram também são provisórios (ícone + legenda) e levam ao
 - **"Falar com a unidade"**: abre o WhatsApp do primeiro celular da loja, com uma mensagem que já cita a cidade. O outro número aparece como telefone.
 
 ## Decisões da 1ª rodada
-- **Capa**: ficou a versão com banners em largura total (carrossel com bolinhas). A versão de fundo verde foi descartada.
+- **Capa** (2ª rodada): mesma composição da capa do site do Ed Faria. A foto da equipe fica em largura total (`assets/img/capa/`), com título, subtítulo e botões em branco por cima. A foto ocupa a capa inteira e escurece em degradê grafite só embaixo e no canto inferior esquerdo, onde fica o texto. No celular, a foto fica no alto e o texto embaixo. Uma seta no centro, embaixo, leva aos banners dos parceiros (`#destaques`). O título fica em caixa alta, em duas linhas, com grifo verde em "produtor rural". Acima dele vem a linha de apoio "Acero Agronegócios · Minas Gerais", com o quadradinho laranja. A foto tem tom grafite e um zoom lento (desligado para quem prefere menos movimento). A foto enviada tem só 1077x587 px, então é preciso pedir o arquivo original para ganhar nitidez em telas grandes.
+- **Eventos, projetos e pessoas** (2ª rodada): galeria de fotos no modelo da do site do Ed Faria. Tem filtros por tema (Acero na Escola, Campo em Pauta, Dia de Campo, Feiras e Pessoas), fotos em colunas e foto ampliada ao clicar, com setas, teclado e arrastar no celular. As fotos ficam em `assets/img/fotos/<tema>/`: `NN.webp` (até 1600 px) e `NN-720.webp` (miniatura). Para incluir uma foto, copie um `<figure>` da seção `#fotos` e ajuste o `data-cat`. O botão "Acero na Escola" está oculto (`hidden`) até chegarem as fotos desse tema.
+- **Banners dos parceiros**: ficam no carrossel logo abaixo da capa. Eles **precisam** estar na página inicial por questão contratual.
 - **Instagram**: fundo cinza-claro.
 - **Banners**: ficam em `assets/img/banners/`, sem compressão (1920 px) e com versão de 1280 px para celular. O carrossel só carrega o banner atual e o seguinte. Para ganhar nitidez, a cliente precisa mandar as artes em 3840x1720 e uma versão vertical para celular.
 
@@ -69,7 +72,7 @@ Os 6 blocos do Instagram também são provisórios (ícone + legenda) e levam ao
 3. **Trabalhe Conosco**:
    - **Destino das candidaturas**: falta definir com o RH. Preencha `TRABALHE_ENDPOINT` em `assets/js/main.js`. Até lá, o formulário valida os campos e o PDF e mostra a mensagem de sucesso, mas não envia nada.
    - **Ficha de emprego**: o botão "Baixar ficha de emprego" aponta para o PDF publicado no site atual.
-4. **Instagram**: os 6 blocos são provisórios (ícone + legenda) e levam ao perfil. Depois que a Acero liberar o acesso, eles devem ser trocados pelo feed (até 6 posts recentes, cada um abrindo o post original). O botão "Acompanhe no Instagram" fica como alternativa.
+4. **Instagram**: os 6 blocos já têm as fotos enviadas pela cliente, mas ainda levam ao perfil, não ao post de cada evento. Depois que a Acero liberar o acesso, eles devem ser trocados pelo feed (até 6 posts recentes, cada um abrindo o post original). O botão "Acompanhe no Instagram" fica como alternativa.
 5. **Palavra da diretoria**:
    - Outros diretores entram só com aprovação, com nome e cargo validados.
 6. **Depoimentos**: o bloco já está pronto, mas oculto (`hidden`). Ele fica depois de Soluções e reúne Ladislau, Charles e Alexandre. Só publicar se a Acero confirmar e liberar os relatos.
@@ -77,6 +80,3 @@ Os 6 blocos do Instagram também são provisórios (ícone + legenda) e levam ao
 8. **Parceiros**: conferir a lista e a ordem de exibição. O briefing previa uma grade estática, mas ficou o carrossel, por decisão nossa.
 9. **Políticas** de privacidade e de cookies: os links ainda apontam para o site atual. Preservar esses endereços na migração.
 10. **Marca**: confirmar com o manual vigente a paleta final, a tipografia (licença da Gilroy) e o favicon.
-
-## Versão anterior
-A pasta `versao-anterior/` guarda o site como estava antes da 1ª rodada de alterações (commit `392ae43`), para comparação. Ela tem `noindex` para não aparecer no Google. O site principal, na raiz, é o que recebe as alterações da cliente.

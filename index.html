@@ -14,8 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=9" />
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=30" />
 </head>
 <body class="is-intro">
 
@@ -48,8 +50,29 @@
   <main>
     <!-- ═════════ CAPA ═════════ -->
     <div id="inicio" class="hero-wrap">
-    <!-- CAPA: banners em largura total (1920x860), em carrossel -->
-    <section class="hero-banner" aria-label="Capa">
+    <!-- CAPA: foto em largura total com título e botões por cima (mesma composição do site do Ed Faria) -->
+    <section class="hero" aria-label="Capa">
+      <div class="hero__bg">
+        <!-- foto enviada pela cliente (1077x587), ampliada 2x com IA (Real-ESRGAN misturado 50% com a original, para os rostos não deformarem). Para trocar, mantenha o nome do arquivo ou ajuste o src/srcset -->
+        <img src="assets/img/capa/capa-equipe.webp" srcset="assets/img/capa/capa-equipe-800.webp 800w, assets/img/capa/capa-equipe-1280.webp 1280w, assets/img/capa/capa-equipe.webp 2154w" sizes="100vw" width="2154" height="1174" alt="Equipe da Acero Agronegócios reunida" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero__content">
+        <p class="hero__kicker reveal-up">Acero Agronegócios · Minas Gerais</p>
+        <h1 class="hero__title">
+          <span class="hero__row reveal-up">Soluções para o</span>
+          <span class="hero__row reveal-up"><span class="hero__mark">produtor rural</span></span>
+        </h1>
+        <p class="hero__lead reveal-up">Da escolha dos insumos ao manejo da lavoura.</p>
+        <div class="hero__actions reveal-up">
+          <a href="#unidades" class="btn">Fale com o consultor <span aria-hidden="true">→</span></a>
+          <a href="#solucoes" class="btn btn--ghost">Conheça nossas soluções</a>
+        </div>
+      </div>
+      <a href="#destaques" class="hero__scroll" aria-label="Rolar até os destaques dos parceiros">↓</a>
+    </section>
+
+    <!-- BANNERS DOS PARCEIROS: ficam na página inicial por questão contratual (1920x860, em carrossel) -->
+    <section class="hero-banner" id="destaques" aria-label="Destaques dos parceiros">
       <div class="banner" id="banner" aria-roledescription="carrossel" aria-label="Destaques">
         <ul class="banner__track">
           <li class="banner__slide is-active"><img src="assets/img/banners/sivanto.webp" srcset="assets/img/banners/sivanto-1280.webp 1280w, assets/img/banners/sivanto.webp 1920w" sizes="(min-width: 1920px) 1920px, 100vw" width="1920" height="860" alt="Banner Sivanto, parceria Acero" /></li>
@@ -63,13 +86,6 @@
         </ul>
         <div class="banner__dots"><button type="button" class="banner__dot" aria-label="Banner 1: Sivanto" aria-current="true"></button><button type="button" class="banner__dot" aria-label="Banner 2: Verango"></button><button type="button" class="banner__dot" aria-label="Banner 3: Valpura"></button><button type="button" class="banner__dot" aria-label="Banner 4: Potencer"></button><button type="button" class="banner__dot" aria-label="Banner 5: Xivana Smart"></button><button type="button" class="banner__dot" aria-label="Banner 6: Serenade"></button><button type="button" class="banner__dot" aria-label="Banner 7: Sivanto"></button><button type="button" class="banner__dot" aria-label="Banner 8: Verango"></button></div>
       </div>
-      <div class="hero-banner__bar">
-        <h1 class="hero-banner__title">Soluções para o produtor rural, da escolha dos insumos ao manejo da lavoura</h1>
-        <div class="hero__actions">
-          <a href="#unidades" class="btn">Fale com um consultor <span aria-hidden="true">→</span></a>
-          <a href="#solucoes" class="btn btn--ghost">Conheça nossas soluções</a>
-        </div>
-      </div>
     </section>
     </div>
 
@@ -78,6 +94,25 @@
 
       <!-- manifesto da marca ("estratégia" em letras vazadas) -->
       <section class="manifesto theme-green" aria-label="Manifesto">
+        <!-- grafismo: linhas de lavoura convergindo para o horizonte (desenhadas ao entrar na tela) -->
+        <svg class="manifesto__field" viewBox="0 0 900 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+          <path d="M-500 620 Q272.8 563.6 905 150" />
+          <path d="M-405 620 Q315.5 563.6 905 150" />
+          <path d="M-310 620 Q358.3 563.6 905 150" />
+          <path d="M-215 620 Q401.0 563.6 905 150" />
+          <path d="M-120 620 Q443.8 563.6 905 150" />
+          <path d="M-25 620 Q486.5 563.6 905 150" />
+          <path d="M70 620 Q529.3 563.6 905 150" />
+          <path d="M165 620 Q572.0 563.6 905 150" />
+          <path d="M260 620 Q614.8 563.6 905 150" />
+          <path d="M355 620 Q657.5 563.6 905 150" />
+          <path d="M450 620 Q700.3 563.6 905 150" />
+          <path d="M545 620 Q743.0 563.6 905 150" />
+          <path d="M640 620 Q785.8 563.6 905 150" />
+          <path d="M735 620 Q828.5 563.6 905 150" />
+          <path class="is-accent" d="M830 620 Q871.3 563.6 905 150" />
+          <path d="M925 620 Q914.0 563.6 905 150" />
+        </svg>
         <p class="manifesto__text">
           <span class="manifesto__row reveal-up">O campo exige</span>
           <span class="manifesto__row reveal-up">mais do que produtos.</span>
@@ -89,8 +124,7 @@
         <div class="about__head">
           <p class="label reveal-up">Sobre a Acero</p>
           <h2 class="section__title reveal-up" id="sobre-titulo">Somos a Acero Agronegócios</h2>
-          <!-- IMAGEM FUTURA: equipe em campo / atendimento -->
-          <div class="img-slot img-slot--4x3 about__slot reveal-up" data-imagem="sobre-equipe.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Equipe em campo ou atendimento</span><small>sobre-equipe.jpg · 4:3</small></div>
+          <img class="about__img reveal-up" src="assets/img/sobre/sobre-equipe.webp" alt="Equipe da Acero com produtores em dia de campo, diante da tenda da Acero" width="1200" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="about__body-col">
           <p class="about__lead split-words">
@@ -131,14 +165,17 @@
 
       <!-- PALAVRA DA DIRETORIA -->
       <section class="section board theme-graphite" aria-labelledby="diretoria-titulo">
+        <!-- foto da diretoria abrindo a seção, de ponta a ponta (sem nomes nem cargos, por decisão nossa) -->
+        <figure class="board__team">
+          <img src="assets/img/diretoria/diretores.webp" srcset="assets/img/diretoria/diretores-1000.webp 1000w, assets/img/diretoria/diretores.webp 2000w" sizes="(min-width: 1300px) 1300px, 100vw" alt="Diretoria da Acero Agronegócios" width="2000" height="1334" loading="lazy" decoding="async" />
+        </figure>
+        <p class="label board__label reveal-up">Palavra da diretoria</p>
+        <h2 class="sr-only" id="diretoria-titulo">Palavra da diretoria</h2>
         <!-- coluna 1: frase de destaque + assinatura -->
         <div class="board__aside">
-          <p class="label reveal-up">Palavra da diretoria</p>
-          <h2 class="sr-only" id="diretoria-titulo">Palavra da diretoria</h2>
           <p class="board__pull reveal-up" aria-hidden="true">Quando acreditamos no trabalho sério e honesto, nenhum obstáculo é intransponível.</p>
           <div class="board__person reveal-up">
-            <!-- IMAGEM FUTURA: retrato do diretor (4:5) -->
-            <div class="img-slot img-slot--4x5 img-slot--mini" data-imagem="edson-rabelo.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Retrato do diretor</span><small>edson-rabelo.jpg · 4:5</small></div>
+            <img class="board__photo" src="assets/img/diretoria/edson-rabelo.webp" alt="Edson Rabelo da Costa Pereira" width="480" height="600" loading="lazy" decoding="async" />
             <p class="board__sign"><strong>Edson Rabelo da Costa Pereira</strong><span>Diretor comercial · Acero Agronegócios</span></p>
           </div>
         </div>
@@ -195,23 +232,23 @@
       <h3 class="group-title reveal-up">Produtos</h3>
       <div class="cards">
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-sementes.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Sementes</span><small>solucao-sementes.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-sementes.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">01</span><h4 class="card__title">Sementes</h4></div><p>Escolha materiais adequados à sua região, à época de plantio e ao objetivo da produção.</p></div>
         </article>
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-defensivos.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Defensivos agrícolas</span><small>solucao-defensivos.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-defensivos.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">02</span><h4 class="card__title">Defensivos agrícolas</h4></div><p>Conte com orientação técnica para selecionar produtos adequados ao manejo de pragas, doenças e plantas daninhas.</p></div>
         </article>
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-fertilizantes.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fertilizantes</span><small>solucao-fertilizantes.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-fertilizantes.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">03</span><h4 class="card__title">Fertilizantes</h4></div><p>Encontre opções para planejar a nutrição da cultura conforme as condições da área e a fase da lavoura.</p></div>
         </article>
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-corretivos.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Corretivos de solo</span><small>solucao-corretivos.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-corretivos.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">04</span><h4 class="card__title">Corretivos de solo</h4></div><p>Conheça opções para preparar o solo a partir da análise da área e da orientação técnica.</p></div>
         </article>
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-irrigacao.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Irrigação</span><small>solucao-irrigacao.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-irrigacao.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">05</span><h4 class="card__title">Irrigação</h4></div><p>Consulte opções para o fornecimento de água à cultura de acordo com as necessidades da área.</p></div>
         </article>
       </div>
@@ -219,15 +256,15 @@
       <h3 class="group-title reveal-up">Serviços</h3>
       <div class="cards">
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-assistencia.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Assistência técnica</span><small>solucao-assistencia.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-assistencia.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">06</span><h4 class="card__title">Assistência técnica</h4></div><p>Converse com a equipe para avaliar as condições da lavoura e orientar decisões de manejo.</p></div>
         </article>
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-mudas.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Produção de mudas</span><small>solucao-mudas.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-mudas.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">07</span><h4 class="card__title">Produção de mudas</h4></div><p>Consulte as opções de produção de mudas e alinhe a demanda ao calendário de plantio.</p></div>
         </article>
         <article class="card reveal-up">
-          <div class="img-slot img-slot--3x2 card__slot" data-imagem="solucao-barter.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Barter</span><small>solucao-barter.jpg · 3:2</small></div>
+          <img class="card__img" src="assets/img/solucoes/solucao-barter.webp" alt="" width="900" height="600" loading="lazy" decoding="async" />
           <div class="card__body"><div class="card__head"><span class="card__n">08</span><h4 class="card__title">Barter</h4></div><p>Consulte condições para negociar insumos em uma operação vinculada à produção.</p></div>
         </article>
       </div>
@@ -340,8 +377,7 @@
         </div>
         <div class="unit-cards" id="unit-cards">
           <article class="unit-card" id="unidade-bambui" data-unit-card="bambui" aria-label="Unidade Bambuí">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-bambui.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Bambuí</span><small>fachada-bambui.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-bambui.webp" alt="Fachada da loja Acero em Bambuí" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Bambuí</p>
@@ -360,8 +396,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-barbacena" data-unit-card="barbacena" aria-label="Unidade Barbacena">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-barbacena.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Barbacena</span><small>fachada-barbacena.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-barbacena.webp" alt="Fachada da loja Acero em Barbacena" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Barbacena</p>
@@ -381,8 +416,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-bom-despacho" data-unit-card="bom-despacho" aria-label="Unidade Bom Despacho">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-bom-despacho.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Bom Despacho</span><small>fachada-bom-despacho.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-bom-despacho.webp" alt="Fachada da loja Acero em Bom Despacho" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Bom Despacho</p>
@@ -402,8 +436,7 @@
             </div>
           </article>
           <article class="unit-card is-active" id="unidade-carmopolis" data-unit-card="carmopolis" aria-label="Unidade Carmópolis de Minas">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-carmopolis.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Carmópolis de Minas</span><small>fachada-carmopolis.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-carmopolis.webp" alt="Fachada da loja Acero em Carmópolis de Minas" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Carmópolis de Minas <span class="badge">Matriz</span></p>
@@ -423,8 +456,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-coimbra" data-unit-card="coimbra" aria-label="Unidade Coimbra">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-coimbra.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Coimbra</span><small>fachada-coimbra.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-coimbra.webp" alt="Fachada da loja Acero em Coimbra" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Coimbra</p>
@@ -443,8 +475,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-ceasa" data-unit-card="ceasa" aria-label="Unidade Contagem - Ceasa">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-ceasa.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Contagem - Ceasa</span><small>fachada-ceasa.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-ceasa.webp" alt="Fachada da loja Acero em Contagem (Ceasa)" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Contagem - Ceasa</p>
@@ -464,8 +495,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-curvelo" data-unit-card="curvelo" aria-label="Unidade Curvelo">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-curvelo.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Curvelo</span><small>fachada-curvelo.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-curvelo.webp" alt="Fachada da loja Acero em Curvelo" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Curvelo</p>
@@ -485,8 +515,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-jaiba" data-unit-card="jaiba" aria-label="Unidade Jaíba">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-jaiba.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Jaíba</span><small>fachada-jaiba.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-jaiba.webp" alt="Fachada da loja Acero em Jaíba" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Jaíba</p>
@@ -506,8 +535,7 @@
             </div>
           </article>
           <article class="unit-card" id="unidade-lagoa-dourada" data-unit-card="lagoa-dourada" aria-label="Unidade Lagoa Dourada">
-            <!-- IMAGEM FUTURA: fachada da unidade -->
-            <div class="img-slot img-slot--3x2 unit-card__slot" data-imagem="fachada-lagoa-dourada.jpg" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a3 3 0 0 1 3-3h7l3.5-5h9l3.5 5h7a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" /><circle cx="24" cy="26" r="7.5" /></svg><strong>Imagem futura</strong><span>Fachada da unidade Lagoa Dourada</span><small>fachada-lagoa-dourada.jpg · 3:2</small></div>
+            <img class="unit-card__img" src="assets/img/unidades/fachada-lagoa-dourada.webp" alt="Fachada da loja Acero em Lagoa Dourada" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="unit-card__content">
             <div class="unit-card__main">
               <p class="unit-card__kicker">Acero Lagoa Dourada</p>
@@ -530,6 +558,65 @@
       <!--UNITS:END-->
     </section>
 
+    <!-- ═════════ EVENTOS, PROJETOS E PESSOAS (galeria de fotos) ═════════
+         Mesma ideia da galeria do site do Ed Faria: filtros por tema, fotos em colunas
+         e foto ampliada ao clicar (setas, teclado e arrastar no celular).
+         Para adicionar fotos: salve em assets/img/fotos/<tema>/NN.webp (até 1600px)
+         e NN-720.webp (miniatura) e copie um <figure> com o data-cat do tema.
+         "Acero na Escola" tem por enquanto 1 foto (a do Instagram de Lagoa Dourada). -->
+    <section class="section theme-light" id="fotos" aria-labelledby="fotos-titulo">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="label reveal-up">Eventos, projetos e pessoas</p>
+          <h2 class="section__title reveal-up" id="fotos-titulo">A Acero perto de quem produz</h2>
+        </div>
+        <p class="section__lead reveal-up">Dias de campo, feiras, encontros técnicos e as pessoas que fazem a Acero, em cada região onde estamos.</p>
+      </div>
+
+      <div class="filters gallery-filters reveal-up" role="group" aria-label="Filtrar fotos por tema">
+        <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="filter" type="button" data-filter="acero-na-escola" aria-pressed="false">Acero na Escola</button>
+        <button class="filter" type="button" data-filter="campo-em-pauta" aria-pressed="false">Campo em Pauta</button>
+        <button class="filter" type="button" data-filter="dia-de-campo" aria-pressed="false">Dia de Campo</button>
+        <button class="filter" type="button" data-filter="feiras" aria-pressed="false">Feiras</button>
+        <button class="filter" type="button" data-filter="pessoas" aria-pressed="false">Pessoas</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <figure class="gallery__item" data-cat="acero-na-escola" data-label="Acero na Escola"><button class="gallery__open" type="button"><img src="assets/img/fotos/acero-na-escola/01-720.webp" data-full="assets/img/fotos/acero-na-escola/01.webp" alt="Alunos com certificados no Acero na Escola em Lagoa Dourada" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/01-720.webp" data-full="assets/img/fotos/campo-em-pauta/01.webp" alt="Banners verdes no evento de agronegócios" loading="lazy" decoding="async" width="720" height="1281" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/02-720.webp" data-full="assets/img/fotos/campo-em-pauta/02.webp" alt="Demonstração Noturna Sob o Galpão Rústico" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/03-720.webp" data-full="assets/img/fotos/campo-em-pauta/03.webp" alt="Evento agropecuário com estandes verdes" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/04-720.webp" data-full="assets/img/fotos/campo-em-pauta/04.webp" alt="Evento de Agronegócios no Auditório" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/05-720.webp" data-full="assets/img/fotos/campo-em-pauta/05.webp" alt="Palestra em Salão Rústico Iluminado" loading="lazy" decoding="async" width="720" height="404" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/06-720.webp" data-full="assets/img/fotos/campo-em-pauta/06.webp" alt="Reunião em Tenda com Projeção Suave" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/07-720.webp" data-full="assets/img/fotos/campo-em-pauta/07.webp" alt="Seminário agrícola com público e banners nos agronegócios" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="campo-em-pauta" data-label="Campo em Pauta"><button class="gallery__open" type="button"><img src="assets/img/fotos/campo-em-pauta/08-720.webp" data-full="assets/img/fotos/campo-em-pauta/08.webp" alt="Workshop de Produtos em Ambiente Rústico" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/01-720.webp" data-full="assets/img/fotos/dia-de-campo/01.webp" alt="Demonstração Agroeste entre Milharais" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/02-720.webp" data-full="assets/img/fotos/dia-de-campo/02.webp" alt="Dia de campo entre milharais" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/03-720.webp" data-full="assets/img/fotos/dia-de-campo/03.webp" alt="Dia de Campo na Plantação de Café" loading="lazy" decoding="async" width="720" height="542" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/04-720.webp" data-full="assets/img/fotos/dia-de-campo/04.webp" alt="Evento rural com destaque para a ACERO Agronegócios" loading="lazy" decoding="async" width="720" height="405" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/05-720.webp" data-full="assets/img/fotos/dia-de-campo/05.webp" alt="Feira Agrícola ACERO no Campo" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/06-720.webp" data-full="assets/img/fotos/dia-de-campo/06.webp" alt="Foto de Grupo no Campo com ACERO" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/07-720.webp" data-full="assets/img/fotos/dia-de-campo/07.webp" alt="Foto de grupo sob a tenda Kaizen" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="dia-de-campo" data-label="Dia de Campo"><button class="gallery__open" type="button"><img src="assets/img/fotos/dia-de-campo/08-720.webp" data-full="assets/img/fotos/dia-de-campo/08.webp" alt="Seminário de Agronegócios sob a Tenda" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/01-720.webp" data-full="assets/img/fotos/feiras/01.webp" alt="Encontro no estande ACERO Agronegócios" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/02-720.webp" data-full="assets/img/fotos/feiras/02.webp" alt="Estande ACERO Agronegócios no Expo Agro" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/03-720.webp" data-full="assets/img/fotos/feiras/03.webp" alt="Estande ACERO em Evento Noturno" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/04-720.webp" data-full="assets/img/fotos/feiras/04.webp" alt="Estande ACERO em Feira Agropecuária" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/05-720.webp" data-full="assets/img/fotos/feiras/05.webp" alt="Estande ACERO no Agronegócio" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/06-720.webp" data-full="assets/img/fotos/feiras/06.webp" alt="Estande ACERO no evento agropecuário" loading="lazy" decoding="async" width="720" height="404" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/07-720.webp" data-full="assets/img/fotos/feiras/07.webp" alt="Feira de Agronegócios sob o Céu Azul" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="feiras" data-label="Feiras"><button class="gallery__open" type="button"><img src="assets/img/fotos/feiras/08-720.webp" data-full="assets/img/fotos/feiras/08.webp" alt="Parceiros no estande verde da ACERO" loading="lazy" decoding="async" width="720" height="480" /></button></figure>
+        <figure class="gallery__item" data-cat="pessoas" data-label="Pessoas"><button class="gallery__open" type="button"><img src="assets/img/fotos/pessoas/01-720.webp" data-full="assets/img/fotos/pessoas/01.webp" alt="Briefing no Corredor da Clínica" loading="lazy" decoding="async" width="720" height="1279" /></button></figure>
+        <figure class="gallery__item" data-cat="pessoas" data-label="Pessoas"><button class="gallery__open" type="button"><img src="assets/img/fotos/pessoas/02-720.webp" data-full="assets/img/fotos/pessoas/02.webp" alt="Encontro Rosa no Escritório Agrícola" loading="lazy" decoding="async" width="720" height="540" /></button></figure>
+        <figure class="gallery__item" data-cat="pessoas" data-label="Pessoas"><button class="gallery__open" type="button"><img src="assets/img/fotos/pessoas/03-720.webp" data-full="assets/img/fotos/pessoas/03.webp" alt="Entrega de carinho no quarto hospitalar" loading="lazy" decoding="async" width="720" height="1279" /></button></figure>
+        <figure class="gallery__item" data-cat="pessoas" data-label="Pessoas"><button class="gallery__open" type="button"><img src="assets/img/fotos/pessoas/04-720.webp" data-full="assets/img/fotos/pessoas/04.webp" alt="Equipe Acero em confraternização de festa junina" loading="lazy" decoding="async" width="720" height="405" /></button></figure>
+        <figure class="gallery__item" data-cat="pessoas" data-label="Pessoas"><button class="gallery__open" type="button"><img src="assets/img/fotos/pessoas/05-720.webp" data-full="assets/img/fotos/pessoas/05.webp" alt="Equipe Acero em festa junina diante do painel verde" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+        <figure class="gallery__item" data-cat="pessoas" data-label="Pessoas"><button class="gallery__open" type="button"><img src="assets/img/fotos/pessoas/06-720.webp" data-full="assets/img/fotos/pessoas/06.webp" alt="Retrato Colorido de Mulheres em Evento" loading="lazy" decoding="async" width="720" height="960" /></button></figure>
+      </div>
+    </section>
+
     <!-- ═════════ INSTAGRAM ═════════
          Até 6 publicações recentes de @aceroagronegocios, abrindo o post original.
          Enquanto a integração não é liberada, os blocos são provisórios e
@@ -543,12 +630,12 @@
         <p class="section__lead reveal-up">Veja orientações de manejo, ações nas unidades e o trabalho da nossa equipe junto aos produtores.</p>
       </div>
       <ul class="ig-grid" id="ig-feed">
-        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><svg class="ig-tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="fill" /></svg><span class="ig-tile__cap">Campo em Pauta · Guidoval<small>30/04/2026</small></span></a></li>
-        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><svg class="ig-tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="fill" /></svg><span class="ig-tile__cap">Dia de Campo · Monte Azul<small>15/05/2026</small></span></a></li>
-        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><svg class="ig-tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="fill" /></svg><span class="ig-tile__cap">Dia de Campo · Jaíba<small>03/07/2026</small></span></a></li>
-        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><svg class="ig-tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="fill" /></svg><span class="ig-tile__cap">Campo em Pauta · Tocantins<small>09/07/2026</small></span></a></li>
-        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><svg class="ig-tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="fill" /></svg><span class="ig-tile__cap">Acero na Escola · Lagoa Dourada<small>02/10/2026</small></span></a></li>
-        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><svg class="ig-tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="fill" /></svg><span class="ig-tile__cap">Outubro Rosa · Carmópolis<small>Outubro de 2026</small></span></a></li>
+        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><img class="ig-tile__img" src="assets/img/instagram/campo-em-pauta-guidoval-2026-04-30.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="ig-tile__cap">Campo em Pauta · Guidoval<small>30/04/2026</small></span></a></li>
+        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><img class="ig-tile__img" src="assets/img/instagram/dia-de-campo-monte-azul-2026-05-15.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="ig-tile__cap">Dia de Campo · Monte Azul<small>15/05/2026</small></span></a></li>
+        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><img class="ig-tile__img" src="assets/img/instagram/dia-de-campo-jaiba-2026-07-03.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="ig-tile__cap">Dia de Campo · Jaíba<small>03/07/2026</small></span></a></li>
+        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><img class="ig-tile__img" src="assets/img/instagram/campo-em-pauta-tocantins-2026-07-09.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="ig-tile__cap">Campo em Pauta · Tocantins<small>09/07/2026</small></span></a></li>
+        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><img class="ig-tile__img" src="assets/img/instagram/acero-na-escola-lagoa-dourada-2026-10-02.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="ig-tile__cap">Acero na Escola · Lagoa Dourada<small>02/10/2026</small></span></a></li>
+        <li class="reveal-up"><a class="ig-tile" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener"><img class="ig-tile__img" src="assets/img/instagram/outubro-rosa-carmopolis-2026-10.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="ig-tile__cap">Outubro Rosa · Carmópolis<small>Outubro de 2026</small></span></a></li>
       </ul>
       <div class="section__cta reveal-up">
         <a class="btn btn--big" href="https://www.instagram.com/aceroagronegocios/" target="_blank" rel="noopener">Acompanhe no Instagram <span aria-hidden="true">↗</span></a>
@@ -702,6 +789,14 @@
     </div>
   </footer>
 
+  <!-- ═════════ FOTO AMPLIADA (galeria) ═════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="lightbox__btn lightbox__close" id="lb-close" type="button" aria-label="Fechar">✕</button>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--prev" id="lb-prev" type="button" aria-label="Foto anterior">←</button>
+    <figure class="lightbox__fig"><img id="lb-img" alt="" /><figcaption class="lightbox__cap" id="lb-cap"></figcaption></figure>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--next" id="lb-next" type="button" aria-label="Próxima foto">→</button>
+  </div>
+
   <!-- atalho flutuante: leva ao seletor de unidades (cada loja tem o próprio WhatsApp) -->
   <a class="wa-float" href="#unidades" aria-label="Fale com um consultor: escolha a sua unidade">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.05.69C5.78.69.68 5.79.68 12.06c0 2 .52 3.96 1.52 5.69L.58 23.67l6.06-1.59a11.35 11.35 0 0 0 5.41 1.38h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
@@ -719,6 +814,6 @@
 
   <script defer src="assets/js/vendor/gsap.min.js"></script>
   <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="assets/js/main.js?v=7"></script>
+  <script defer src="assets/js/main.js?v=9"></script>
 </body>
 </html>

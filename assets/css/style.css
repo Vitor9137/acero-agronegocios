@@ -292,76 +292,101 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 .section { padding: clamp(5rem, 12vh, 8.5rem) var(--pad-x); }
 
 /* ───────── CAPA ─────────
-   Desktop: chamada à esquerda, foto à direita sangrando até a borda.
-   Celular: título e botões primeiro, foto (recorte próprio) logo abaixo. */
+   Mesma composição da capa do site do Ed Faria: foto em largura total,
+   título, subtítulo e botões em branco por cima, no canto inferior esquerdo.
+   A foto escurece em degradê (grafite) só onde fica o texto, para dar leitura
+   sem cobrir as pessoas. No celular a foto ocupa o alto da capa e o texto
+   fica na parte de baixo, sobre o degradê. */
 .hero {
+  --hero-shade: 38, 38, 42;            /* grafite escurecido, sem preto puro */
   position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4.5rem);
-  padding: calc(var(--nav-h) + clamp(1.5rem, 5vh, 3.5rem)) var(--pad-x) clamp(2.5rem, 7vh, 5rem);
-  overflow: hidden;
-}
-.hero__media { width: 100%; max-width: 720px; justify-self: end; }
-/* proporção travada: a foto final (4:3) entra sem cortes estranhos em qualquer largura de tela */
-.hero__media .img-slot, .hero__media img { width: 100%; aspect-ratio: 4 / 3; border-left: 6px solid var(--graphite); }
-/* linhas de lavoura convergindo para o horizonte (grafismo no lugar da foto) */
-.hero__field {
-  position: absolute;
-  right: -6%;
-  top: 0;
-  width: min(62vw, 1000px);
-  height: 100%;
-  pointer-events: none;
-}
-.hero__field path { fill: none; stroke: #e6e7e0; stroke-width: 2; }
-.hero__field path.is-green { stroke: var(--green); stroke-width: 3; }
-.hero__content { position: relative; z-index: 1; max-width: 640px; }
-.hero__kicker {
+  min-height: max(560px, calc(100svh - var(--nav-h)));
+  margin-top: var(--nav-h);
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 1.5rem;
+  align-items: flex-end;
+  padding: clamp(3rem, 8vh, 6rem) var(--pad-x) clamp(3rem, 9vh, 6.5rem);
+  overflow: hidden;
+  background: rgb(var(--hero-shade));
+  color: var(--white);
 }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); flex: none; }
+/* a foto ocupa a capa inteira (sem faixa chapada embaixo) e escurece em degradê só onde fica o texto */
+.hero__bg { position: absolute; inset: 0; }
+.hero__bg { overflow: hidden; }
+.hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: kenburns 26s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    /* tom grafite na foto inteira (como no Ed Faria): o céu não estoura e a foto ganha profundidade */
+    linear-gradient(to top, rgb(var(--hero-shade)) 0%, rgba(var(--hero-shade), 0.9) 24%, rgba(var(--hero-shade), 0.58) 50%, rgba(var(--hero-shade), 0.2) 74%, rgba(var(--hero-shade), 0.22) 100%),
+    radial-gradient(ellipse 80% 75% at 0% 100%, rgba(var(--hero-shade), 0.55) 0%, rgba(var(--hero-shade), 0) 100%);
+}
+/* seta para rolar até os banners dos parceiros (como no site do Ed Faria, com canto de 2px) */
+.hero__scroll {
+  position: absolute; z-index: 1;
+  left: 50%; bottom: 1.4rem; margin-left: -1.5rem;
+  width: 3rem; height: 3rem;
+  display: grid; place-items: center;
+  border: 1px solid var(--white); border-radius: var(--radius);
+  color: var(--white); font-size: 1.2rem;
+  transition: background 0.3s, border-color 0.3s;
+  animation: bob 1.8s ease-in-out infinite;
+}
+.hero__scroll:hover { background: var(--green); border-color: var(--green); }
+@keyframes bob { 50% { transform: translateY(8px); } }
+.hero__content { position: relative; z-index: 1; max-width: 1200px; }
+/* linha de apoio acima do título: quadradinho laranja, como os rótulos das outras seções */
+.hero__kicker {
+  display: flex; align-items: center; gap: 0.7rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--white);
+}
+.hero__kicker::before { content: ""; width: 8px; height: 8px; background: var(--orange); flex: none; }
+/* título em caixa alta e grande, em duas linhas (mesma força do título do Ed Faria) */
 .hero__title {
-  margin: 0 0 1.8rem;
+  margin: 0 0 1.5rem;
   font-weight: 800;
-  font-size: clamp(2.3rem, min(4.3vw, 7.4vh), 4.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-  text-wrap: balance;
+  font-size: clamp(2.6rem, min(5.8vw, 9.6vh), 6.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--white);
 }
+.hero__row { display: block; }
+/* "produtor rural" com grifo verde Acero embaixo (o texto continua branco) */
+.hero__mark {
+  background: linear-gradient(var(--green), var(--green)) no-repeat 0 96% / 100% 0.085em;
+  padding-bottom: 0.08em;
+}
+.hero__lead {
+  margin: 0 0 2.2rem;
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--white);
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.hero .btn--ghost { color: var(--white); border-color: var(--white); }
+.hero .btn--ghost:hover { color: var(--white); border-color: var(--green); }
+.hero .btn:hover:not(.btn--ghost) { background: var(--white); border-color: var(--white); color: var(--graphite); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); flex: none; }
 /* grifo verde sólido atrás do fim da frase (verde puro no texto não teria contraste) */
 .mark {
   background: linear-gradient(var(--green), var(--green)) no-repeat 0 88% / 100% 0.26em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-.hero__lead {
-  margin: 0 0 2.2rem;
-  max-width: 48ch;
-  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-  line-height: 1.6;
-  color: var(--text);
-}
-.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .theme-green .mark { background-image: linear-gradient(var(--graphite), var(--graphite)); }
 
 
-/* capa: banners da cliente em largura total */
-.hero-banner { padding-top: var(--nav-h); background: var(--paper); }
+/* banners dos parceiros, logo abaixo da capa (obrigatórios na página inicial) */
+.hero-banner { background: var(--paper); }
 /* nunca maior que o tamanho original da arte (1920px): ampliar deixaria o banner borrado */
 .banner { position: relative; max-width: 1920px; margin-inline: auto; aspect-ratio: 1920 / 860; overflow: hidden; background: var(--paper); }
-.hero-banner__bar { background: var(--white); }
 .banner__track { list-style: none; margin: 0; padding: 0; height: 100%; }
 .banner__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s var(--ease-out), visibility 0s 0.9s; }
 .banner__slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.9s var(--ease-out), visibility 0s; }
@@ -387,22 +412,24 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 .banner__dot:hover::before { background: rgba(255, 255, 255, 0.8); }
 .banner__dot[aria-current="true"]::before { width: 22px; background: rgba(255, 255, 255, 0.95); }
 .banner__dot:focus-visible { outline: 2px solid var(--white); outline-offset: -2px; border-radius: 4px; }
-.hero-banner__bar {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-  gap: 1.4rem 3rem;
-  padding: clamp(1.8rem, 4.5vh, 2.8rem) var(--pad-x);
-  border-bottom: 1px solid #dfe1e5;
-}
-.hero-banner__title { margin: 0; max-width: 34ch; font-size: clamp(1.35rem, 2.2vw, 2.1rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; color: var(--graphite); text-wrap: balance; }
 
 
 /* ───────── MANIFESTO ("estratégia" vazada) ───────── */
-.manifesto { padding: clamp(4.5rem, 12vh, 8rem) var(--pad-x); }
+.manifesto { position: relative; overflow: hidden; padding: clamp(5rem, 14vh, 9rem) var(--pad-x); }
+/* linhas de lavoura no lado direito, em verde um pouco mais escuro (cor sólida) */
+.manifesto__field {
+  position: absolute; right: 0; bottom: 0;
+  width: min(62%, 1000px); height: 100%;
+  pointer-events: none;
+}
+.manifesto__field path { fill: none; stroke: #79ae00; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.manifesto__field path.is-accent { stroke: var(--white); stroke-width: 3; }
+.manifesto__text { position: relative; z-index: 1; }
 .manifesto__text {
   margin: 0;
   font-weight: 800;
   font-size: clamp(2.4rem, min(6.6vw, 11vh), 7rem);
-  line-height: 0.96;
+  line-height: 1.06;   /* espaço para o acento de "estratégia" não encostar na linha de cima */
   text-transform: uppercase;
   letter-spacing: -0.015em;
   color: var(--fg);
@@ -497,24 +524,25 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 .tl__body p { margin: 0; line-height: 1.75; max-width: 64ch; }
 
 /* ───────── PALAVRA DA DIRETORIA ───────── */
-.board { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: end; }
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
 .board__aside { position: relative; }
 /* frase de destaque: grande, com aspas verdes */
 .board__pull {
   margin: 0;
-  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.8rem, 2.9vw, 2.75rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--fg);
   text-wrap: balance;
 }
-.board__pull::before { content: "“"; display: block; height: 0.62em; margin-bottom: 0.25em; font-size: 2.4em; line-height: 1; color: var(--green); }
+.board__pull::before { content: "“"; display: block; height: 0.55em; margin-bottom: 0.2em; font-size: 2em; line-height: 1; color: var(--green); }
 .board__sign { display: flex; flex-direction: column; gap: 0.35rem; margin: 2.4rem 0 0; padding-left: 1.1rem; border-left: 4px solid var(--green); }
 .board__sign strong { font-size: 1.1rem; }
 .board__sign span { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 /* mensagem completa: corpo de leitura confortável */
-.board__quote { margin: 0; padding-top: 0.4rem; border-top: 1px solid var(--line-strong); }
+.board__quote { margin: 0; }
+.board__quote p:first-child { margin-top: 0; }
 .board__quote p { margin: 1.6rem 0 0; font-size: clamp(1.05rem, 1.3vw, 1.2rem); font-weight: 400; line-height: 1.75; color: var(--text); max-width: 58ch; }
 .board__quote strong { color: var(--fg); }
 
@@ -624,6 +652,55 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 .theme-green .unit-card .img-slot { background: var(--paper); }
 
 
+/* ───────── EVENTOS, PROJETOS E PESSOAS (galeria) ─────────
+   Mesma ideia da galeria do site do Ed Faria: filtros por tema, fotos em
+   colunas (cada uma no próprio formato) e foto ampliada ao clicar.
+   Seguindo as regras da Acero: cantos de 2px e só cores sólidas. */
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.gallery { columns: 3 280px; column-gap: 1rem; }
+.gallery__item { position: relative; margin: 0 0 1rem; break-inside: avoid; overflow: hidden; border-radius: var(--radius); background: var(--paper); }
+.gallery__item.is-hidden { display: none; }
+.gallery__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gallery__open img { display: block; width: 100%; height: auto; transition: transform 0.8s var(--ease-out); }
+.gallery__open:hover img, .gallery__open:focus-visible img { transform: scale(1.04); }
+.gallery__open:focus-visible { outline: 3px solid var(--green); outline-offset: -3px; }
+/* tema da foto numa etiqueta verde sólida, aparece ao passar o mouse */
+.gallery__item::after {
+  content: attr(data-label);
+  position: absolute; left: 0.8rem; bottom: 0.8rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius);
+  background: var(--green); color: var(--white);
+  font: 700 0.68rem var(--font); letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.gallery__item:hover::after, .gallery__item:focus-within::after { opacity: 1; transform: none; }
+
+/* foto ampliada: fundo grafite sólido */
+.lightbox {
+  position: fixed; inset: 0; z-index: 1002;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+  padding: 4.5rem 1.5rem 1.5rem;
+  background: #2b2b2f;
+}
+.lightbox[hidden] { display: none; }
+.lightbox__fig { margin: 0; min-width: 0; display: grid; justify-items: center; gap: 0.9rem; }
+.lightbox__fig img { max-width: 100%; max-height: calc(100svh - 9rem); width: auto; height: auto; object-fit: contain; border-radius: var(--radius); }
+.lightbox__cap { color: var(--white); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+.lightbox__btn {
+  width: 3.2rem; height: 3.2rem;
+  display: grid; place-items: center;
+  border: 1px solid #5e5e64; border-radius: var(--radius);
+  background: var(--graphite); color: var(--white);
+  font-size: 1.15rem; cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+.lightbox__btn:hover { background: var(--green); border-color: var(--green); }
+.lightbox__btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.lightbox__close { position: absolute; top: 1rem; right: 1rem; }
+
 /* ───────── INSTAGRAM ───────── */
 .ig-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .ig-tile { display: block; position: relative; overflow: hidden; background: var(--card); border-radius: var(--radius); }
@@ -692,7 +769,7 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 .partners-band__text { margin: 0; font-size: 1.05rem; line-height: 1.65; max-width: 46ch; }
 
 .marquee {
-  margin-inline: calc(-1 * var(--pad-x));   /* largura total da tela */
+  margin-inline: calc(50% - 50vw);   /* largura total da tela (--pad-x usa %, que aqui mediria a coluna) */
   display: flex;
   flex-direction: column;
   gap: clamp(1.6rem, 4vh, 2.6rem);
@@ -774,10 +851,36 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 .img-slot--mini span, .img-slot--mini small { display: none; }
 .img-slot--mini svg { width: 30px; height: 30px; }
 .about__slot { margin-top: clamp(2rem, 5vh, 3rem); }
-.board__person { display: flex; align-items: flex-end; gap: 1.2rem; margin-top: 2.4rem; }
+.about__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: clamp(2rem, 5vh, 3rem); border-radius: var(--radius); }
+.board__person { display: flex; align-items: center; gap: 1.4rem; margin-top: 2.6rem; }
 .board__person .board__sign { margin: 0; }
 .card__slot { border: 0; border-radius: 0; }
 .unit-card__slot { height: 100%; min-height: 360px; aspect-ratio: auto; border-radius: 0; }  /* ocupa toda a coluna esquerda do card */
+
+/* ───────── FOTOS REAIS (2ª rodada: entraram no lugar dos marcadores) ───────── */
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.unit-card__img { display: block; width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+/* foto da diretoria abrindo a seção: faixa de ponta a ponta na cor do fundo de estúdio,
+   com a foto se dissolvendo nas laterais (sem moldura e sem legenda) */
+.board { padding-top: 0; }
+.board__team {
+  grid-column: 1 / -1;
+  /* ponta a ponta da tela (--pad-x usa %, que aqui dentro mediria a coluna, não a tela) */
+  margin: 0 calc(50% - 50vw) calc(2.5rem - clamp(2.5rem, 7vw, 7rem));
+  display: flex; justify-content: center;
+  overflow: hidden;
+  background: #c9cdce;
+}
+.board__team img {
+  display: block; width: min(100%, 1300px); height: auto;
+  aspect-ratio: 12 / 5; object-fit: cover; object-position: 50% 22%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.board__label { grid-column: 1 / -1; margin-bottom: calc(1.6rem - clamp(2.5rem, 7vw, 7rem)); }
+.board__photo { display: block; width: 112px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; flex: none; border-radius: var(--radius); }
+.ig-tile__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+.ig-tile:hover .ig-tile__img { transform: scale(1.05); }
 
 /* ───────── RESPONSIVO ───────── */
 @media (max-width: 1180px) {
@@ -840,13 +943,15 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
   .nav__links a[aria-current="true"] { color: var(--green-ink); }
   .nav__links .menu-cta { display: inline-flex; margin-top: 2rem; padding: 1rem 1.4rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); border-bottom: 2px solid var(--green); }
   .nav__links .menu-cta { color: var(--white); }
-  .hero { grid-template-columns: 1fr; min-height: 0; gap: 2.5rem; padding: calc(var(--nav-h) + 2.5rem) var(--gutter) 3rem; }
-  .hero__media { max-width: none; justify-self: stretch; }
-  .hero__media .img-slot, .hero__media img { border-left: 0; border-top: 6px solid var(--graphite); }
-  .hero-banner__bar .hero__actions { width: 100%; }
-  .hero__field { width: 130vw; right: -55%; opacity: 0.8; }
+  /* celular/tablet em pé: foto no alto da capa, texto embaixo sobre o degradê */
+  .hero { min-height: max(520px, calc(100svh - var(--nav-h))); padding: 0 var(--gutter) clamp(2.5rem, 6vh, 3.5rem); }
+  .hero__bg { bottom: auto; height: 68%; }
+  .hero__scroll { display: none; }
+  .hero__bg img { object-position: 50% 40%; }
+  .hero__bg::after { background: linear-gradient(to top, rgb(var(--hero-shade)) 0%, rgba(var(--hero-shade), 0.6) 35%, rgba(var(--hero-shade), 0.25) 70%, rgba(var(--hero-shade), 0.3) 100%); }
   .hero__content { max-width: none; }
-  .hero__title { font-size: clamp(2.1rem, 7.4vw, 3.4rem); }
+  .hero__title { font-size: clamp(1.9rem, 8.6vw, 3.8rem); }
+  .hero__kicker { font-size: 0.68rem; letter-spacing: 0.16em; margin-bottom: 1rem; }
   .about, .history, .work, .board { grid-template-columns: 1fr; align-items: start; }
   .about { row-gap: 1.5rem; }
   .history__side { position: static; }
@@ -856,6 +961,10 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
   .ig-grid { grid-template-columns: 1fr 1fr; }
   .unit-card { grid-template-columns: 1fr; }
   .unit-card__slot { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+  .unit-card__img { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+  .board__photo { width: 92px; }
+  .board__team { margin-bottom: 0; }
+  .board__team img { width: 100%; aspect-ratio: 3 / 2; object-position: 50% 35%; -webkit-mask-image: none; mask-image: none; }
   .unit-card__actions { margin-top: 0; }
   .stats { grid-template-columns: 1fr 1fr; row-gap: 2.4rem; }
   .partners-band__head { grid-template-columns: 1fr; }
@@ -863,6 +972,14 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 @media (max-width: 640px) {
   .nav__cta { min-height: 46px; max-width: 168px; padding: 0.45rem 0.8rem; font-size: 0.66rem; line-height: 1.2; letter-spacing: 0.05em; }
   .hero__actions .btn { flex: 1 1 100%; }
+  .gallery { columns: 2; column-gap: 0.6rem; }
+  .gallery__item { margin-bottom: 0.6rem; }
+  /* foto ampliada no celular: foto ocupa a largura, setas embaixo */
+  .lightbox { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding: 4.5rem 0.8rem 1rem; }
+  .lightbox__fig { grid-column: 1 / -1; grid-row: 1; }
+  .lightbox__fig img { max-height: calc(100svh - 12rem); }
+  .lightbox__nav--prev { grid-row: 2; justify-self: end; }
+  .lightbox__nav--next { grid-row: 2; justify-self: start; }
   .cards { grid-template-columns: 1fr; }
   .card__body { padding: 1.4rem 1.3rem 1.6rem; }
   .card__head { font-size: 1.38rem; }
@@ -884,6 +1001,7 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee__row { animation: none; width: auto; justify-content: center; }
+  .hero__scroll, .hero__bg img { animation: none; }
   .marquee__row .marquee__set + .marquee__set { display: none; }
   .marquee__set { flex-wrap: wrap; justify-content: center; padding-inline: var(--gutter); row-gap: 2rem; }
 }
