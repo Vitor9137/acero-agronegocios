@@ -384,17 +384,7 @@ button, input, textarea, select { color: var(--graphite); }   /* o padrão do na
 
 
 /* ───────── MANIFESTO ("estratégia" vazada) ───────── */
-.manifesto { position: relative; overflow: hidden; padding: clamp(2rem, 5vh, 3.2rem) var(--pad-x); }
-/* linhas de lavoura no lado direito, em verde um pouco mais escuro (cor sólida) */
-.manifesto__field {
-  position: absolute; right: 0; bottom: 0;
-  width: min(62%, 1000px); height: 100%;
-  overflow: visible;   /* as linhas seguem para a esquerda, sem corte reto */
-  pointer-events: none;
-}
-.manifesto__field path { fill: none; stroke: #79ae00; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.manifesto__field path.is-accent { stroke: var(--white); stroke-width: 3; }
-.manifesto__text { position: relative; z-index: 1; }
+.manifesto { padding: clamp(2rem, 5vh, 3.2rem) var(--pad-x); }
 .manifesto__text {
   margin: 0;
   font-weight: 800;

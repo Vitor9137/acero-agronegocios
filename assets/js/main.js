@@ -361,20 +361,6 @@
     });
   }
 
-  /* ---------- manifesto: linhas de lavoura se desenham ao entrar na tela ---------- */
-  const mfPaths = $$(".manifesto__field path");
-  if (mfPaths.length && hasGsap && window.ScrollTrigger && !reduceMotion) {
-    mfPaths.forEach((p) => { const len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
-    gsap.to(mfPaths, {
-      strokeDashoffset: 0, duration: 2, ease: "power3.inOut", stagger: 0.05,
-      scrollTrigger: { trigger: ".manifesto", start: "top 75%" },
-    });
-    gsap.fromTo(".manifesto__field", { yPercent: -6 }, {
-      yPercent: 6, ease: "none",
-      scrollTrigger: { trigger: ".manifesto", start: "top bottom", end: "bottom top", scrub: true },
-    });
-  }
-
   /* ---------- 8. EVENTOS, PROJETOS E PESSOAS (galeria + foto ampliada) ---------- */
   const gallery = $("#gallery");
   if (gallery) {

@@ -28,7 +28,7 @@ Cabeçalho → Capa (foto + chamada) → Sobre a Acero (manifesto, Somos a Acero
 - **Regras da cliente**:
   - Nenhuma superfície translúcida ou com blur: todos os fundos usam cor sólida.
   - Botões, filtros, cards e campos têm canto de 2px (`--radius`).
-- **"Estratégia" com letras vazadas**: a tarja verde fica logo no início do Sobre ("O campo exige mais do que produtos. Exige estratégia."). O texto é branco e só "estratégia" vem em grafite, vazada e sem animação (classe `.hollow`). Na 2ª rodada a faixa ganhou linhas de lavoura convergindo para o horizonte, no lado direito (`.manifesto__field`). Elas usam um verde um pouco mais escuro (sólido) e uma linha branca de destaque, e se desenham quando a faixa entra na tela. As linhas do texto também ganharam mais espaço, para o acento de "estratégia" não encostar em "produtos".
+- **"Estratégia" com letras vazadas**: a tarja verde fica logo no início do Sobre ("O campo exige mais do que produtos. Exige estratégia."). O texto é branco e só "estratégia" vem em grafite, vazada e sem animação (classe `.hollow`). As linhas do texto também ganharam mais espaço, para o acento de "estratégia" não encostar em "produtos".
 - **Fonte**: Gilroy, que é paga. Por enquanto o site usa a Outfit, de desenho parecido. Veja a nota no topo de `style.css`.
 
 ## Fotos
@@ -56,7 +56,7 @@ Na 2ª rodada, a cliente enviou as fotos e elas entraram no lugar dos marcadores
 - **Instagram**: fundo cinza-claro.
 
 ## 3ª rodada (15/12/2026)
-- **Faixa verde do manifesto**: ficou bem mais baixa, com a frase em duas linhas no computador.
+- **Faixa verde do manifesto**: ficou bem mais baixa, com a frase em duas linhas no computador. As listras do fundo saíram: verde liso.
 - **Ficha de emprego**: o formulário de Trabalhe Conosco agora traz todos os campos do PDF "Formulário de solicitação de emprego", na mesma ordem. Saíram o download da ficha, o anexo em PDF e o espaço da foto da equipe.
   - "Qual curso?" só aparece para ensino superior ou pós. "Qual horário?" só aparece para quem estuda.
   - Os nomes dos campos (`name`) são os mesmos usados pelo script de envio. Se mudar um, mude no outro.
