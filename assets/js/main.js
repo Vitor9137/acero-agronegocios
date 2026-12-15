@@ -7,7 +7,7 @@
    4. Animações no scroll
    5. Sobre ("Conheça nossa história") e linha do tempo
    6. Seletor de unidades
-   7. Trabalhe Conosco (validação do PDF e mensagens)
+   7. Trabalhe Conosco (ficha de emprego: validação e envio)
    8. Eventos, projetos e pessoas (galeria com filtros e foto ampliada)
    ============================================================ */
 
@@ -18,16 +18,17 @@
 
   const INTRO_KEY = "acero_intro_done";
   const INTRO_ONCE_PER_SESSION = true;
-  const MAX_PDF_MB = 5; // tamanho máximo da ficha anexada
 
-  // Destino das candidaturas: pendente com o RH (e-mail ou sistema).
-  // Enquanto estiver vazio, o formulário só valida e mostra a mensagem de sucesso.
+  // Envio da ficha de emprego: endereço do serviço que manda o e-mail ao RH.
+  // Vazio = nada é enviado, e a pessoa é avisada disso.
   const TRABALHE_ENDPOINT = "";
 
   const MSG_SUCESSO = "Sua candidatura foi enviada. Obrigado pelo interesse em fazer parte da Acero.";
-  const MSG_ERRO_PDF = "Confira se a ficha está em PDF e tente anexá-la novamente.";
-  const MSG_ERRO_CAMPOS = "Preencha os campos obrigatórios e aceite a Política de Privacidade para continuar.";
-  const MSG_ERRO_ENVIO = "Não foi possível enviar agora. Tente novamente em alguns minutos.";
+  const MSG_ENVIANDO = "Enviando sua candidatura...";
+  const MSG_SEM_ENVIO = "O envio pelo site ainda não está ativo. Sua ficha não foi enviada.";
+  const MSG_ERRO_CAMPOS = "Preencha os campos obrigatórios marcados em laranja para continuar.";
+  const MSG_ERRO_FORMATO = "Confira os campos marcados em laranja.";
+  const MSG_ERRO_ENVIO = "Não foi possível enviar agora. Suas respostas continuam aqui: tente novamente em alguns minutos.";
 
   const hasGsap = typeof window.gsap !== "undefined";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -291,42 +292,72 @@
   const formTrabalhe = $("#form-trabalhe");
   if (formTrabalhe) {
     const status = $("#trabalhe-status");
-    const file = $("#t-ficha");
+    const submitBtn = $("button[type=submit]", formTrabalhe);
     const say = (msg, isError) => {
       status.textContent = msg;
       status.classList.toggle("is-error", !!isError);
       status.hidden = false;
+      refresh();
     };
-    const isPdf = (f) => !!f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) && f.size <= MAX_PDF_MB * 1024 * 1024;
 
-    file.addEventListener("change", () => {
-      const f = file.files[0];
-      const ok = !f || isPdf(f);
-      file.setAttribute("aria-invalid", !ok);
-      if (!ok) say(MSG_ERRO_PDF, true);
-      else if (status.classList.contains("is-error")) status.hidden = true;
+    // campos que só aparecem conforme a resposta (desligados, não validam nem são enviados)
+    const toggleField = (id, show) => {
+      const box = $(id);
+      box.hidden = !show;
+      $("input", box).disabled = !show;
+    };
+    const syncFields = () => {
+      const formacao = $("input[name=formacao]:checked", formTrabalhe);
+      const estuda = $("input[name=estuda]:checked", formTrabalhe);
+      toggleField("#t-curso-campo", !!formacao && formacao.hasAttribute("data-curso"));
+      toggleField("#t-horario-campo", !!estuda && estuda.value === "Sim");
+      refresh();
+    };
+    $$("input[name=formacao], input[name=estuda]", formTrabalhe).forEach((r) => r.addEventListener("change", syncFields));
+
+    // pontuação do CPF enquanto digita
+    const cpf = $("#t-cpf");
+    cpf.addEventListener("input", (e) => {
+      if (e.inputType && e.inputType.startsWith("delete")) return;
+      const d = cpf.value.replace(/\D/g, "").slice(0, 11);
+      cpf.value = d.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/, "$1-$2");
     });
+
+    // o campo deixa de ficar marcado assim que é corrigido
+    const clearMark = (e) => {
+      const el = e.target;
+      if (!el.name || !el.validity || !el.validity.valid) return;
+      $$('[name="' + el.name + '"]', formTrabalhe).forEach((x) => x.removeAttribute("aria-invalid"));
+    };
+    formTrabalhe.addEventListener("input", clearMark);
+    formTrabalhe.addEventListener("change", clearMark);
 
     formTrabalhe.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const f = file.files[0];
-      if (f && !isPdf(f)) { file.setAttribute("aria-invalid", "true"); say(MSG_ERRO_PDF, true); file.focus(); return; }
-      if (!formTrabalhe.checkValidity()) {
-        const firstBad = formTrabalhe.querySelector(":invalid");
-        if (firstBad === file) say(MSG_ERRO_PDF, true);
-        else say(MSG_ERRO_CAMPOS, true);
-        if (firstBad) firstBad.focus();
+      const bad = $$("input, select, textarea", formTrabalhe).filter((el) => !el.validity.valid);
+      if (bad.length) {
+        bad.forEach((el) => el.setAttribute("aria-invalid", "true"));
+        const onlyFormat = bad.every((el) => !el.validity.valueMissing);
+        say(onlyFormat ? MSG_ERRO_FORMATO : MSG_ERRO_CAMPOS, true);
+        bad[0].focus();
         return;
       }
-      if (TRABALHE_ENDPOINT) {
-        try {
-          const res = await fetch(TRABALHE_ENDPOINT, { method: "POST", body: new FormData(formTrabalhe) });
-          if (!res.ok) throw new Error(res.status);
-        } catch (_) { say(MSG_ERRO_ENVIO, true); return; }
+      if (!TRABALHE_ENDPOINT) { say(MSG_SEM_ENVIO, true); return; }
+
+      submitBtn.disabled = true;
+      say(MSG_ENVIANDO, false);
+      try {
+        const res = await fetch(TRABALHE_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(formTrabalhe)) });
+        const out = await res.json();
+        if (!out.ok) throw new Error("recusado");
+        formTrabalhe.reset();
+        syncFields();
+        say(MSG_SUCESSO, false);
+      } catch (_) {
+        say(MSG_ERRO_ENVIO, true);
+      } finally {
+        submitBtn.disabled = false;
       }
-      say(MSG_SUCESSO, false);
-      formTrabalhe.reset();
-      file.removeAttribute("aria-invalid");
     });
   }
 

@@ -44,12 +44,6 @@ Na 2ª rodada, a cliente enviou as fotos e elas entraram no lugar dos marcadores
 | Sobre a Acero | `assets/img/sobre/sobre-equipe.webp`: dia de campo com a tenda da Acero (a mesma foto está na galeria; provisória até chegar uma exclusiva) |
 | Instagram (6 blocos) | `assets/img/instagram/`: fotos recortadas em quadrado. Os links ainda levam ao perfil. |
 
-Ainda falta foto para um ponto, que segue com o marcador `<div class="img-slot">` (comentário `IMAGEM FUTURA`):
-
-| Onde | Arquivo sugerido | Proporção |
-|---|---|---|
-| Trabalhe Conosco | trabalhe-equipe.jpg | 4:3 |
-
 ## Unidades
 - **Onde estão os dados**: os cards, os botões do seletor e as miniaturas foram gerados a partir dos dados da página oficial de Unidades. Ficam entre `<!--UNITS:START-->` e `<!--UNITS:END-->` em `index.html`.
 - **Como editar**: para mudar um endereço ou telefone, edite direto nesse trecho.
@@ -61,6 +55,12 @@ Ainda falta foto para um ponto, que segue com o marcador `<div class="img-slot">
 - **Parceiros**: só o carrossel de logos, perto do rodapé. Os banners de produto que ficavam abaixo da capa saíram em 15/12/2026. Para voltar, reverta o commit "Remove os banners de produto dos parceiros".
 - **Instagram**: fundo cinza-claro.
 
+## 3ª rodada (15/12/2026)
+- **Faixa verde do manifesto**: ficou bem mais baixa, com a frase em duas linhas no computador.
+- **Ficha de emprego**: o formulário de Trabalhe Conosco agora traz todos os campos do PDF "Formulário de solicitação de emprego", na mesma ordem. Saíram o download da ficha, o anexo em PDF e o espaço da foto da equipe.
+  - "Qual curso?" só aparece para ensino superior ou pós. "Qual horário?" só aparece para quem estuda.
+  - Os nomes dos campos (`name`) são os mesmos usados pelo script de envio. Se mudar um, mude no outro.
+
 ## Pendências (validar com a Acero antes de publicar)
 1. **Acero em números**: 2002, 9 lojas, +300 municípios e ~100 veículos vêm do site atual. O selo "Números a confirmar" (`.pending`) deve sair depois da confirmação.
 2. **Unidades**:
@@ -69,8 +69,9 @@ Ainda falta foto para um ponto, que segue com o marcador `<div class="img-slot">
    - Confirmar a localização de cada loja no Maps.
    - Hoje o "Como chegar" busca o endereço no Google Maps.
 3. **Trabalhe Conosco**:
-   - **Destino das candidaturas**: falta definir com o RH. Preencha `TRABALHE_ENDPOINT` em `assets/js/main.js`. Até lá, o formulário valida os campos e o PDF e mostra a mensagem de sucesso, mas não envia nada.
-   - **Ficha de emprego**: o botão "Baixar ficha de emprego" aponta para o PDF publicado no site atual.
+   - **Envio por e-mail**: falta o endereço que vai receber as candidaturas. Depois de ligar o envio, preencha `TRABALHE_ENDPOINT` em `assets/js/main.js`. Até lá, o formulário valida os campos e avisa que nada foi enviado.
+   - **Campos obrigatórios**: confirmar com o RH. Hoje são cargo, nome, nascimento, celular, e-mail, cidade, estado, formação, banco de talentos e Política de Privacidade. CPF, RG e CNH são opcionais.
+   - **Assinatura**: a ficha em papel pede assinatura. No site ela não existe; confirmar se o RH precisa.
 4. **Instagram**: os 6 blocos já têm as fotos enviadas pela cliente, mas ainda levam ao perfil, não ao post de cada evento. Depois que a Acero liberar o acesso, eles devem ser trocados pelo feed (até 6 posts recentes, cada um abrindo o post original). O botão "Acompanhe no Instagram" fica como alternativa.
 5. **Palavra da diretoria**:
    - Outros diretores entram só com aprovação, com nome e cargo validados.
