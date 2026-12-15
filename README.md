@@ -47,7 +47,7 @@ Na 2ª rodada, a cliente enviou as fotos e elas entraram no lugar dos marcadores
 ## Unidades
 - **Onde estão os dados**: os cards, os botões do seletor e as miniaturas foram gerados a partir dos dados da página oficial de Unidades. Ficam entre `<!--UNITS:START-->` e `<!--UNITS:END-->` em `index.html`.
 - **Como editar**: para mudar um endereço ou telefone, edite direto nesse trecho.
-- **"Falar com a unidade"**: abre o WhatsApp do primeiro celular da loja, com uma mensagem que já cita a cidade. O outro número aparece como telefone.
+- **"Falar com a unidade"**: abre o WhatsApp do primeiro celular da loja, com uma mensagem que já cita a cidade. O número com o rótulo "WhatsApp" abre a mesma conversa (até 15/12/2026 ele fazia uma ligação). Só o número com o rótulo "Telefone" liga.
 
 ## Decisões da 1ª rodada
 - **Capa** (2ª rodada): mesma composição da capa do site do Ed Faria. A foto da equipe fica em largura total (`assets/img/capa/`), com título, subtítulo e botões em branco por cima. A foto ocupa a capa inteira e escurece em degradê grafite só embaixo e no canto inferior esquerdo, onde fica o texto. No celular, a foto fica no alto e o texto embaixo. Uma seta no centro, embaixo, leva ao Sobre (`#sobre`). O título fica em caixa alta, em duas linhas, com grifo verde em "produtor rural". Acima dele vem a linha de apoio "Acero Agronegócios · Minas Gerais", com o quadradinho laranja. A foto tem tom grafite e um zoom lento (desligado para quem prefere menos movimento). A foto enviada tem só 1077x587 px, então é preciso pedir o arquivo original para ganhar nitidez em telas grandes.
