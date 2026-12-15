@@ -8,7 +8,7 @@ Para ver, abra `index.html` no navegador. Para pular a animação de abertura, u
 ## Estrutura
 Tudo fica em `index.html`, nesta ordem:
 
-Cabeçalho → Capa (foto + chamada) → Banners dos parceiros → Sobre a Acero (manifesto, Somos a Acero, Acero em números, Nossa história, Palavra da diretoria, Diretrizes) → Soluções → Unidades → Eventos, projetos e pessoas (fotos) → Instagram → Trabalhe Conosco → Parceiros → Rodapé.
+Cabeçalho → Capa (foto + chamada) → Sobre a Acero (manifesto, Somos a Acero, Acero em números, Nossa história, Palavra da diretoria, Diretrizes) → Soluções → Unidades → Eventos, projetos e pessoas (fotos) → Instagram → Trabalhe Conosco → Parceiros → Rodapé.
 
 - **Menu**: âncoras para Sobre a Acero, Soluções, Unidades, Instagram e Trabalhe Conosco.
   - O item da seção visível fica marcado.
@@ -56,11 +56,10 @@ Ainda falta foto para um ponto, que segue com o marcador `<div class="img-slot">
 - **"Falar com a unidade"**: abre o WhatsApp do primeiro celular da loja, com uma mensagem que já cita a cidade. O outro número aparece como telefone.
 
 ## Decisões da 1ª rodada
-- **Capa** (2ª rodada): mesma composição da capa do site do Ed Faria. A foto da equipe fica em largura total (`assets/img/capa/`), com título, subtítulo e botões em branco por cima. A foto ocupa a capa inteira e escurece em degradê grafite só embaixo e no canto inferior esquerdo, onde fica o texto. No celular, a foto fica no alto e o texto embaixo. Uma seta no centro, embaixo, leva aos banners dos parceiros (`#destaques`). O título fica em caixa alta, em duas linhas, com grifo verde em "produtor rural". Acima dele vem a linha de apoio "Acero Agronegócios · Minas Gerais", com o quadradinho laranja. A foto tem tom grafite e um zoom lento (desligado para quem prefere menos movimento). A foto enviada tem só 1077x587 px, então é preciso pedir o arquivo original para ganhar nitidez em telas grandes.
+- **Capa** (2ª rodada): mesma composição da capa do site do Ed Faria. A foto da equipe fica em largura total (`assets/img/capa/`), com título, subtítulo e botões em branco por cima. A foto ocupa a capa inteira e escurece em degradê grafite só embaixo e no canto inferior esquerdo, onde fica o texto. No celular, a foto fica no alto e o texto embaixo. Uma seta no centro, embaixo, leva ao Sobre (`#sobre`). O título fica em caixa alta, em duas linhas, com grifo verde em "produtor rural". Acima dele vem a linha de apoio "Acero Agronegócios · Minas Gerais", com o quadradinho laranja. A foto tem tom grafite e um zoom lento (desligado para quem prefere menos movimento). A foto enviada tem só 1077x587 px, então é preciso pedir o arquivo original para ganhar nitidez em telas grandes.
 - **Eventos, projetos e pessoas** (2ª rodada): galeria de fotos no modelo da do site do Ed Faria. Tem filtros por tema (Acero na Escola, Campo em Pauta, Dia de Campo, Feiras e Pessoas), fotos em colunas e foto ampliada ao clicar, com setas, teclado e arrastar no celular. As fotos ficam em `assets/img/fotos/<tema>/`: `NN.webp` (até 1600 px) e `NN-720.webp` (miniatura). Para incluir uma foto, copie um `<figure>` da seção `#fotos` e ajuste o `data-cat`. O botão "Acero na Escola" está oculto (`hidden`) até chegarem as fotos desse tema.
-- **Banners dos parceiros**: ficam no carrossel logo abaixo da capa. Eles **precisam** estar na página inicial por questão contratual.
+- **Parceiros**: só o carrossel de logos, perto do rodapé. Os banners de produto que ficavam abaixo da capa saíram em 15/12/2026. Para voltar, reverta o commit "Remove os banners de produto dos parceiros".
 - **Instagram**: fundo cinza-claro.
-- **Banners**: ficam em `assets/img/banners/`, sem compressão (1920 px) e com versão de 1280 px para celular. O carrossel só carrega o banner atual e o seguinte. Para ganhar nitidez, a cliente precisa mandar as artes em 3840x1720 e uma versão vertical para celular.
 
 ## Pendências (validar com a Acero antes de publicar)
 1. **Acero em números**: 2002, 9 lojas, +300 municípios e ~100 veículos vêm do site atual. O selo "Números a confirmar" (`.pending`) deve sair depois da confirmação.

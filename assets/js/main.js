@@ -447,45 +447,6 @@
     });
   }
 
-  /* ---------- capa versão B: carrossel de banners ---------- */
-  const banner = $("#banner");
-  if (banner) {
-    const slides = $$(".banner__slide", banner);
-    const box = banner.closest(".hero-banner");
-    const dots = $$(".banner__dot", box);
-    let current = 0, timer = null;
-    // os banners pesam ~1,2 MB cada (sem compressão): carrega só o atual e o próximo
-    const load = (k) => {
-      const img = slides[(k + slides.length) % slides.length].querySelector("img[data-src]");
-      if (!img) return;
-      img.srcset = img.dataset.srcset; img.src = img.dataset.src;
-      img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
-    };
-    const go = (i) => {
-      current = (i + slides.length) % slides.length;
-      load(current); load(current + 1);
-      slides.forEach((s, k) => { s.classList.toggle("is-active", k === current); s.setAttribute("aria-hidden", k !== current); });
-      dots.forEach((d, k) => d.setAttribute("aria-current", k === current));
-    };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const play = () => { if (!reduceMotion && !timer) timer = setInterval(() => go(current + 1), 6000); };
-    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); go(k); play(); }));
-    banner.addEventListener("mouseenter", stop);
-    banner.addEventListener("mouseleave", play);
-    banner.addEventListener("focusin", stop);
-    // arrastar com o dedo no celular
-    let x0 = null;
-    banner.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    banner.addEventListener("touchend", (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) { stop(); go(current + (dx < 0 ? 1 : -1)); play(); }
-    });
-    load(1);
-    play();
-  }
-
-
   /* ---------- start ---------- */
 
   setupScroll();
